@@ -7,60 +7,48 @@ import { useTranslation } from '@imbustai/i18n';
 import { Button } from '@imbustai/ds';
 import { christmasUrl, signupUrl } from '@/lib/site';
 import { InkPostmark, PostageStamp } from './ink-stamps';
-import { EspressoPoster, NoticePoster, SignPoster } from './postal-art';
-import {
-  AirmailIcon,
-  ArrowIcon,
-  EnvelopeIcon,
-  EspressoIcon,
-  LetterIcon,
-  PostmarkIcon,
-  RegisteredIcon,
-  StampFrameIcon,
-  TargetIcon,
-} from './postal-icons';
+import { EnvelopeIcon, LetterIcon, PostmarkIcon, StampFrameIcon } from './postal-icons';
+import { StoryEngine } from './story-engine';
+import { VISUAL_BRIEFS } from './visual-briefs';
 import styles from './home-landing.module.css';
 
 const STEP_ICONS: ReactNode[] = [
-  <EnvelopeIcon key="envelope" />,
-  <LetterIcon key="letter" />,
-  <StampFrameIcon key="stamp" />,
-  <PostmarkIcon key="postmark" />,
-  <ArrowIcon key="arrow" />,
-];
-
-const WHY_ICONS: ReactNode[] = [
-  <TargetIcon key="target" />,
-  <RegisteredIcon key="registered" />,
-  <AirmailIcon key="airmail" />,
-  <EspressoIcon key="espresso" />,
+  <EnvelopeIcon key="choose" />,
+  <LetterIcon key="receive" />,
+  <StampFrameIcon key="reply" />,
+  <PostmarkIcon key="next" />,
 ];
 
 export function HomeLanding() {
   const { t, tArray } = useTranslation();
+  const factTerms = tArray('landing.facts.terms');
+  const factValues = tArray('landing.facts.values');
   const stepTitles = tArray('landing.steps.titles');
   const stepBodies = tArray('landing.steps.bodies');
-  const whyTitles = tArray('landing.why.titles');
-  const whyBodies = tArray('landing.why.bodies');
-  const photoNotes = tArray('landing.vision.photoNotes');
+  const itemTitles = tArray('landing.receive.itemTitles');
+  const itemBodies = tArray('landing.receive.itemBodies');
 
   return (
     <main className={styles.page}>
+      {/* 1 — What Imbustai is, at a glance */}
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={`${styles.wrap} ${styles.heroGrid}`}>
-          <div className={styles.heroText}>
+          <div>
+            <p className={styles.kicker}>{t('landing.hero.kicker')}</p>
             <h1 id="hero-title" className={styles.heroTitle}>
               {t('landing.hero.headlineLead')}{' '}
-              <span className={styles.heroAccent}>{t('landing.hero.headlineAccent')}</span>
+              <span className={styles.heroAccent}>
+                {t('landing.hero.headlineAccent')}
+              </span>
             </h1>
-            <p className={styles.heroBody}>{t('landing.hero.body')}</p>
+            <p className={styles.heroDefinition}>{t('landing.hero.definition')}</p>
             <div className={styles.actions}>
               <Button size="lg" asChild>
                 <Link href={signupUrl}>{t('landing.hero.ctaPrimary')}</Link>
               </Button>
-              <a href="#how-it-works" className={styles.textLink}>
-                {t('landing.hero.ctaSecondary')}
-              </a>
+              <Button size="lg" variant="outline" asChild>
+                <a href="#how-it-works">{t('landing.hero.ctaSecondary')}</a>
+              </Button>
             </div>
           </div>
           <div className={styles.heroVisual}>
@@ -70,12 +58,23 @@ export function HomeLanding() {
               width={900}
               height={1200}
               priority
-              sizes="(min-width: 60rem) 32rem, 80vw"
+              sizes="(min-width: 60rem) 34rem, 86vw"
               className={styles.heroBox}
             />
             <PostageStamp className={styles.heroStamp} />
             <InkPostmark className={styles.heroPostmark} seed={4} />
           </div>
+        </div>
+
+        <div className={styles.wrap}>
+          <dl className={styles.facts} aria-label={t('landing.facts.label')}>
+            {factTerms.map((term, index) => (
+              <div key={index} className={styles.fact}>
+                <dt className={styles.factTerm}>{term}</dt>
+                <dd className={styles.factValue}>{factValues[index]}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -87,7 +86,7 @@ export function HomeLanding() {
           <h2 id="steps-title" className={styles.sectionTitle}>
             {t('landing.steps.title')}
           </h2>
-          <ol className={styles.steps}>
+          <ol className={styles.steps} aria-label={t('landing.steps.navLabel')}>
             {stepTitles.map((title, index) => (
               <li key={index} className={styles.step}>
                 <div className={styles.stepIcon}>{STEP_ICONS[index]}</div>
@@ -101,104 +100,84 @@ export function HomeLanding() {
         </div>
       </section>
 
-      <section className={`${styles.section} ${styles.sectionRuled}`} aria-labelledby="why-title">
-        <div className={styles.wrap}>
-          <h2 id="why-title" className={styles.sectionTitle}>
-            {t('landing.why.title')}
-          </h2>
-          <ul className={styles.why}>
-            {whyTitles.map((title, index) => (
-              <li key={index} className={styles.whyItem}>
-                <div className={styles.whyIcon}>{WHY_ICONS[index]}</div>
-                <h3 className={styles.whyTitle}>{title}</h3>
-                <p className={styles.whyBody}>{whyBodies[index]}</p>
+      {/* 2 — What you receive */}
+      <section className={styles.receive} aria-labelledby="receive-title">
+        <InkPostmark tone="paper" seed={21} className={styles.receivePostmark} />
+        <div className={`${styles.wrap} ${styles.receiveGrid}`}>
+          <div>
+            <p className={styles.kickerOnField}>{t('landing.receive.kicker')}</p>
+            <h2 id="receive-title" className={styles.receiveTitle}>
+              {t('landing.receive.title')}
+            </h2>
+            <p className={styles.receiveBody}>{t('landing.receive.body')}</p>
+          </div>
+          <div className={styles.receivePhoto}>
+            <PhotoSlot brief={VISUAL_BRIEFS.receive} />
+            <PostageStamp value="L. 1200" className={styles.receiveStamp} />
+            <InkPostmark waves={false} seed={13} className={styles.receivePhotoPostmark} />
+          </div>
+        </div>
+
+        <div className={`${styles.wrap} ${styles.stamped}`}>
+          <ul className={styles.items}>
+            {itemTitles.map((title, index) => (
+              <li key={index} className={styles.item}>
+                <h3 className={styles.itemTitle}>{title}</h3>
+                <p className={styles.itemBody}>{itemBodies[index]}</p>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
 
-      <section className={`${styles.section} ${styles.sectionRuled}`} aria-labelledby="vision-title">
-        <div className={`${styles.wrap} ${styles.visionGrid}`}>
-          <div className={styles.visionText}>
-            <h2 id="vision-title" className={styles.kicker}>
-              {t('landing.vision.title')}
-            </h2>
-            <p className={styles.visionBody}>{t('landing.vision.body')}</p>
-          </div>
-          <div className={styles.wall}>
-            <PostageStamp value="L. 1200" className={styles.wallStamp} />
-            <InkPostmark waves={false} seed={13} className={styles.wallPostmark} />
-            <PhotoSlot note={photoNotes[0] ?? ''} label={t('landing.vision.placeholder')} />
-            <div className={styles.poster}>
-              <SignPoster word={t('landing.vision.signWord')} />
+          <div className={styles.receiveFoot}>
+            <figure className={styles.postcard}>
+              <blockquote className={styles.postcardQuote}>
+                {t('landing.receive.quote')}
+              </blockquote>
+              <figcaption className={styles.postcardSource}>
+                {t('landing.receive.quoteSource')}
+              </figcaption>
+              <InkPostmark waves={false} tone="red" seed={31} className={styles.postcardPostmark} />
+            </figure>
+            <div className={styles.receiveActions}>
+              <div className={styles.actions}>
+                <Button size="lg" variant="accent" asChild>
+                  <Link href={signupUrl}>{t('landing.receive.ctaPrimary')}</Link>
+                </Button>
+                <Button size="lg" variant="secondary" asChild>
+                  <Link href={christmasUrl}>{t('landing.receive.ctaGift')}</Link>
+                </Button>
+              </div>
+              <p className={styles.giftNote}>{t('landing.receive.giftNote')}</p>
             </div>
-            <PhotoSlot note={photoNotes[1] ?? ''} label={t('landing.vision.placeholder')} />
-            <div className={styles.poster}>
-              <EspressoPoster tagline={t('landing.vision.espressoTagline')} />
-            </div>
-            <div className={styles.poster}>
-              <NoticePoster
-                title={t('landing.vision.noticeTitle')}
-                subtitle={t('landing.vision.noticeSubtitle')}
-                lines={tArray('landing.vision.noticeLines')}
-              />
-            </div>
-            <PhotoSlot note={photoNotes[2] ?? ''} label={t('landing.vision.placeholder')} />
           </div>
         </div>
       </section>
 
-      <section className={styles.band} aria-labelledby="band-title">
-        <InkPostmark tone="paper" seed={21} className={styles.bandPostmark} />
-        <div className={`${styles.wrap} ${styles.bandGrid}`}>
-          <div>
-            <h2 id="band-title" className={styles.bandTitle}>
-              {t('landing.band.title')}
-            </h2>
-            <p className={styles.bandBody}>{t('landing.band.body')}</p>
-          </div>
-          <div className={styles.bandActions}>
-            <div className={styles.actions}>
-              <Button size="lg" variant="secondary" asChild>
-                <Link href={signupUrl}>{t('landing.band.ctaPrimary')}</Link>
-              </Button>
-              <Button size="lg" variant="accent" asChild>
-                <Link href={christmasUrl}>{t('landing.band.ctaGift')}</Link>
-              </Button>
-            </div>
-            <p className={styles.bandNote}>{t('landing.band.giftNote')}</p>
-          </div>
-        </div>
-      </section>
+      {/* 3 — How the story answers */}
+      <StoryEngine />
 
-      <footer className={styles.footer}>
-        <div className={`${styles.wrap} ${styles.footerRow}`}>
-          <p className={styles.footerName}>Imbustai</p>
-          <p className={styles.footerTagline}>{t('landing.footer.tagline')}</p>
-          <Link href="/shop" className={styles.footerLink}>
-            {t('nav.shop')}
-          </Link>
-        </div>
-      </footer>
       <div className={styles.airmail} aria-hidden />
+      <footer className={styles.footer}>
+        <InkPostmark tone="paper" seed={41} className={styles.footerPostmark} />
+        <p className={styles.footerName}>Imbustai</p>
+        <p className={styles.footerTagline}>{t('landing.footer.tagline')}</p>
+      </footer>
     </main>
   );
 }
 
 /**
- * Where a black-and-white photograph goes. There are no usable photos yet (the
- * reference shots show real postal brands), so this is a declared placeholder:
- * grey paper with grain and the brief of the photo it waits for. When a photo
- * exists, render it inside `.photo`: the CSS turns it black and white and adds
- * the same grain.
+ * Where a black-and-white photograph goes. Until it exists this is a declared
+ * placeholder: grey print with grain and the brief of the photo it waits for.
+ * When the photo arrives, render it inside `.photo`: the CSS turns it black and
+ * white and adds the same grain.
  */
-function PhotoSlot({ note, label }: { note: string; label: string }) {
+function PhotoSlot({ brief }: { brief: string }) {
   return (
     <figure className={`${styles.photo} ${styles.photoPlaceholder}`}>
       <figcaption className={styles.photoCaption}>
-        <span className={styles.photoTag}>{label}</span>
-        <span>{note}</span>
+        <span className={styles.photoTag}>Foto da produrre</span>
+        <span>{brief}</span>
       </figcaption>
     </figure>
   );

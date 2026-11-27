@@ -1,7 +1,6 @@
-/* Homepage — vintage Italian postal style: aged paper, muted postal inks,
-   condensed headings, line icons. Colours come from the DS tokens (--ds-*),
-   so light and dark both work. Printed objects (hero envelope, posters) keep
-   the printed inks in both themes. */
+/* Homepage — Italian modernist postal graphics. Colours and fonts come from
+   the DS tokens (--ds-*), so the light and dark themes both work. Vintage
+   style: aged paper, muted postal inks, line icons, hand-pressed stamps. */
 
 .page {
   --heading: var(--ds-typography-font-family-heading);
@@ -13,6 +12,8 @@
   --print-blue: #0e3c68;
   --print-red: #b5311d;
   --print-yellow: #e5ac14;
+  --paper: var(--print-paper);
+  --ink: var(--print-ink);
   /* Fine paper grain over the whole page. */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   position: relative;
@@ -40,95 +41,90 @@
 
 .wrap {
   width: 100%;
-  max-width: 76rem;
+  max-width: 78rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
-}
-
-.textLink {
-  font-weight: 600;
-  color: var(--ds-color-primary);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  text-decoration-thickness: 2px;
-}
-
-.textLink:hover {
-  color: var(--ds-color-signal);
-}
-
-.airmail {
-  height: 0.75rem;
-  background-color: var(--print-paper);
-  background-image: repeating-linear-gradient(
-    -55deg,
-    var(--print-red) 0 1.1rem,
-    transparent 1.1rem 2.2rem,
-    var(--print-blue) 2.2rem 3.3rem,
-    transparent 3.3rem 4.4rem
-  );
-}
-
-.kicker {
+.kicker,
+.kickerOnField {
   font-family: var(--heading);
-  font-size: 1.5rem;
-  letter-spacing: 0.1em;
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ds-color-primary);
+  margin-bottom: 1rem;
+}
+
+.kickerOnField {
+  color: var(--ds-color-accent);
 }
 
 .section {
   padding-block: clamp(3.5rem, 8vw, 6rem);
 }
 
-.sectionRuled {
-  border-top: 1px solid var(--ds-color-border);
-}
-
 .sectionTitle {
-  font-family: var(--heading);
-  font-size: clamp(2.5rem, 6vw, 3.75rem);
-  line-height: 0.95;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  text-align: center;
   color: var(--ds-color-primary);
+  font-family: var(--heading);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  max-width: 18ch;
   text-wrap: balance;
 }
 
-/* ---------- Hero ---------- */
+.lead {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.airmail {
+  height: 0.875rem;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--print-red) 0 1.25rem,
+    transparent 1.25rem 2.5rem,
+    var(--print-blue) 2.5rem 3.75rem,
+    transparent 3.75rem 5rem
+  );
+}
+
+/* ---------- 1. Hero ---------- */
 
 .hero {
-  padding-block: clamp(2.5rem, 7vw, 5.5rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
 }
 
 .heroGrid {
   display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
 @media (min-width: 60rem) {
   .heroGrid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
 }
 
 .heroTitle {
   font-family: var(--heading);
-  font-size: clamp(4.25rem, 13vw, 9.5rem);
-  line-height: 0.86;
+  font-size: clamp(4rem, 11.5vw, 9rem);
+  line-height: 0.88;
   letter-spacing: 0.005em;
   text-transform: uppercase;
   color: var(--ds-color-primary);
-  max-width: 10ch;
+  max-width: 12ch;
   text-wrap: balance;
 }
 
@@ -136,11 +132,11 @@
   color: var(--ds-color-signal);
 }
 
-.heroBody {
+.heroDefinition {
   margin-block: 1.75rem 2rem;
-  max-width: 30rem;
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.55;
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
 }
 
 .heroVisual {
@@ -271,39 +267,68 @@
   transform: rotate(-14deg);
 }
 
+.facts {
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  display: grid;
+  border: 2px solid var(--ds-color-foreground);
+  background: var(--ds-color-card);
+}
+
+@media (min-width: 52rem) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.fact {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 2px solid var(--ds-color-foreground);
+}
+
+.fact:first-child {
+  border-top: 0;
+}
+
+@media (min-width: 52rem) {
+  .fact {
+    border-top: 0;
+    border-left: 2px solid var(--ds-color-foreground);
+  }
+
+  .fact:first-child {
+    border-left: 0;
+  }
+}
+
+.factTerm {
+  font-family: var(--heading);
+  font-size: 1.125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-color-signal);
+}
+
+.factValue {
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
 /* ---------- Printed art ---------- */
 
-.art {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 
 .pPaper {
   fill: var(--print-paper);
 }
-.pBlue {
-  fill: var(--print-blue);
-}
 .pRed {
   fill: var(--print-red);
-}
-.pYellow {
-  fill: var(--print-yellow);
 }
 .pInkStroke {
   stroke: var(--print-ink);
 }
-.pPaperStroke {
-  stroke: var(--print-paper);
-}
 .pPosterText {
   fill: var(--print-paper);
-  font-family: var(--heading);
-  text-transform: uppercase;
-}
-.pInkPoster {
-  fill: var(--print-ink);
   font-family: var(--heading);
   text-transform: uppercase;
 }
@@ -410,7 +435,7 @@
 
 @media (min-width: 56rem) {
   .steps {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
     text-align: center;
   }
@@ -439,94 +464,6 @@
   }
 }
 
-/* ---------- Perché Imbustai ---------- */
-
-.why {
-  list-style: none;
-  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
-  padding: 0;
-  display: grid;
-  gap: 2.5rem 2rem;
-  text-align: center;
-}
-
-@media (min-width: 36rem) {
-  .why {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 60rem) {
-  .why {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.whyItem {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-}
-
-.whyIcon {
-  width: 6rem;
-  height: 4.8rem;
-  margin-bottom: 1rem;
-}
-
-.whyTitle {
-  font-family: var(--heading);
-  font-size: 1.625rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.whyBody {
-  margin-top: 0.35rem;
-  max-width: 17rem;
-  color: var(--ds-color-muted-foreground);
-  line-height: 1.5;
-}
-
-/* ---------- Visione: photos and posters ---------- */
-
-.visionGrid {
-  display: grid;
-  gap: 2rem;
-}
-
-@media (min-width: 60rem) {
-  .visionGrid {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
-    gap: 3.5rem;
-    align-items: start;
-  }
-}
-
-.visionText {
-  max-width: 42rem;
-}
-
-.visionBody {
-  margin-top: 0.75rem;
-  font-size: 1.125rem;
-  line-height: 1.6;
-}
-
-.wall {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.5rem, 1.5vw, 1rem);
-}
-
-@media (min-width: 48rem) {
-  .wall {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.poster,
 .photo {
   aspect-ratio: 4 / 5;
   margin: 0;
@@ -588,96 +525,527 @@
   border: 1px dashed currentColor;
 }
 
-/* ---------- Fascia finale ---------- */
+/* ---------- 2. What you receive ---------- */
 
-.band {
-  --band: var(--print-blue);
+.receive {
+  --field: var(--print-blue);
   position: relative;
   overflow: hidden;
-  background: var(--band);
+  background: var(--field);
   color: var(--print-paper);
-  padding-block: clamp(3rem, 7vw, 4.5rem);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
 }
 
-:global(.dark) .band {
-  --band: #10263d;
+.receiveGrid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
 }
 
-.bandPostmark {
-  position: absolute;
-  right: -3rem;
-  top: 50%;
-  width: clamp(18rem, 40vw, 30rem);
-  transform: translateY(-50%) rotate(-8deg);
+@media (min-width: 60rem) {
+  .receiveGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
-.bandGrid {
-  position: relative;
+.receiveTitle {
+  font-family: var(--heading);
+  font-size: clamp(3rem, 7.5vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.receiveBody {
+  margin-top: 1.5rem;
+  max-width: 32rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.items {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  gap: 0;
+  border-top: 2px solid currentColor;
+}
+
+@media (min-width: 40rem) {
+  .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.item {
+  padding-block: 1.25rem;
+  border-bottom: 2px solid currentColor;
+}
+
+.itemTitle {
+  font-family: var(--heading);
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ds-color-accent);
+}
+
+.itemBody {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+.receiveFoot {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
   display: grid;
   gap: 2rem;
   align-items: center;
 }
 
-@media (min-width: 56rem) {
-  .bandGrid {
-    grid-template-columns: minmax(0, 1fr) auto;
+@media (min-width: 60rem) {
+  .receiveFoot {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
-.bandTitle {
+.postcard {
+  margin: 0;
+  padding: 1.5rem 1.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 0.75rem solid var(--ds-color-signal);
+  max-width: 34rem;
+}
+
+.postcardQuote {
   font-family: var(--heading);
-  font-size: clamp(2.75rem, 7vw, 4.5rem);
-  line-height: 0.92;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  line-height: 1.05;
   letter-spacing: 0.01em;
+}
+
+.postcardSource {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.bandBody {
-  margin-top: 0.75rem;
-  max-width: 34rem;
-  font-size: 1.125rem;
-  opacity: 0.92;
-}
-
-.bandActions {
+.receiveActions {
   display: grid;
   gap: 0.75rem;
 }
 
-.bandNote {
+.giftNote {
   font-size: 0.9375rem;
-  opacity: 0.85;
+}
+
+/* ---------- 3. Story engine ---------- */
+
+.engine {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.demo {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border: 2px solid var(--ds-color-foreground);
+  background: var(--ds-color-card);
+}
+
+.demoTag {
+  position: absolute;
+  top: 0;
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  transform: translateY(-50%);
+  padding: 0.25rem 0.875rem;
+  background: var(--ds-color-signal);
+  color: var(--paper);
+  font-family: var(--heading);
+  font-size: 1.375rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.demoLetters {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .demoLetters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.sheet {
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 0.5rem solid var(--ds-color-brand);
+  min-height: 12rem;
+}
+
+.sheetReply {
+  border-top-color: var(--ds-color-signal);
+}
+
+.sheetFrom {
+  font-family: var(--heading);
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sheetText,
+.sheetEmpty {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.sheetEmpty {
+  opacity: 0.7;
+}
+
+.choicePrompt {
+  font-family: var(--heading);
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.choiceList {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.875rem;
+  border: 2px solid var(--ds-color-foreground);
+  background: transparent;
+  color: var(--ds-color-foreground);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.choice:hover {
+  background: var(--ds-color-muted);
+}
+
+.choice:focus-visible {
+  outline: 3px solid var(--ds-color-ring);
+  outline-offset: 2px;
+}
+
+.choice[aria-pressed='true'] {
+  background: var(--ds-color-foreground);
+  color: var(--ds-color-background);
+}
+
+.choiceNumber {
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ds-color-signal);
+}
+
+.timeline {
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+}
+
+.timelineSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.route {
+  fill: none;
+  stroke: var(--ds-color-foreground);
+  stroke-width: 2;
+  stroke-dasharray: 3 7;
+  opacity: 0.45;
+}
+
+.routeActive {
+  fill: none;
+  stroke: var(--ds-color-signal);
+  stroke-width: 6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.routeLabel,
+.routeLabelActive,
+.nodeLabel {
+  font-family: var(--heading);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--ds-color-muted-foreground);
+}
+
+.routeLabelActive {
+  fill: var(--ds-color-signal);
+}
+
+.nodeLabel {
+  fill: var(--ds-color-foreground);
+}
+
+.node {
+  fill: var(--ds-color-foreground);
+}
+
+.nodeAuthor {
+  fill: var(--ds-color-primary);
+}
+
+.timelineCaption {
+  margin-top: 0.75rem;
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.demoNote {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--ds-color-muted-foreground);
+}
+
+.points {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 56rem) {
+  .points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.point {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ds-color-foreground);
+}
+
+.pointNumber {
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  color: var(--ds-color-primary);
+}
+
+.pointTitle {
+  font-family: var(--heading);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.closing {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.closingTitle {
+  font-family: var(--heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+/* In the dark theme the blue fields go deep, not light. */
+:global(.dark) :is(.receive, .footer) {
+  --field: #10263d;
+}
+
+/* ---------- Stamps on the fields ---------- */
+
+.receivePostmark {
+  position: absolute;
+  right: -4rem;
+  top: 2rem;
+  width: clamp(16rem, 34vw, 26rem);
+  transform: rotate(-9deg);
+}
+
+.receivePhoto {
+  position: relative;
+}
+
+.receivePhoto .photo {
+  aspect-ratio: 4 / 3;
+}
+
+.receiveStamp {
+  position: absolute;
+  z-index: 2;
+  right: -1rem;
+  top: -1.5rem;
+  width: clamp(4.5rem, 9vw, 6.5rem);
+  transform: rotate(7deg);
+  filter: drop-shadow(2px 3px 0 rgb(17 18 17 / 0.3));
+}
+
+.receivePhotoPostmark {
+  position: absolute;
+  z-index: 3;
+  right: 2rem;
+  top: -2rem;
+  width: clamp(7rem, 13vw, 9.5rem);
+  transform: rotate(-12deg);
+}
+
+.postcard {
+  position: relative;
+}
+
+.postcardPostmark {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -2.5rem;
+  width: 7rem;
+  transform: rotate(-6deg);
+}
+
+.demoStamp {
+  position: absolute;
+  z-index: 2;
+  right: clamp(0.75rem, 3vw, 2rem);
+  top: -2.25rem;
+  width: clamp(4rem, 7vw, 5.25rem);
+  transform: rotate(6deg);
+  filter: drop-shadow(2px 3px 0 color-mix(in srgb, var(--print-ink) 22%, transparent));
+}
+
+.demoPostmark {
+  position: absolute;
+  z-index: 3;
+  right: clamp(3rem, 8vw, 6rem);
+  top: -2.5rem;
+  width: clamp(7rem, 12vw, 9rem);
+  transform: rotate(-10deg);
+}
+
+.footerPostmark {
+  position: absolute;
+  left: -3rem;
+  top: 50%;
+  width: clamp(14rem, 30vw, 22rem);
+  transform: translateY(-50%) rotate(8deg);
+}
+
+.footer > p {
+  position: relative;
 }
 
 /* ---------- Footer ---------- */
 
 .footer {
-  padding-block: 2rem;
-  border-top: 1px solid var(--ds-color-border);
-}
-
-.footerRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
+  --field: var(--print-blue);
+  position: relative;
+  overflow: hidden;
+  background: var(--field);
+  color: var(--print-paper);
+  padding: clamp(2.5rem, 6vw, 4rem) var(--gutter);
+  text-align: center;
 }
 
 .footerName {
   font-family: var(--heading);
-  font-size: 2rem;
-  letter-spacing: 0.08em;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
   text-transform: uppercase;
-  color: var(--ds-color-primary);
 }
 
 .footerTagline {
-  flex: 1;
-  color: var(--ds-color-muted-foreground);
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 
-.footerLink {
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .routeActive {
+    animation: draw 700ms ease-out both;
+  }
+
+  .routeActiveLate {
+    animation-delay: 650ms;
+  }
+
+  .sheetReveal {
+    animation: reveal 500ms ease-out both;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The route diagram shrinks with the screen: keep its labels readable. */
+@media (max-width: 40rem) {
+  .routeLabel,
+  .routeLabelActive,
+  .nodeLabel {
+    font-size: 30px;
+    letter-spacing: 0.04em;
+  }
 }

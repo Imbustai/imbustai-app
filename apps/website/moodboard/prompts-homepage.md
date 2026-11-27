@@ -1,6 +1,7 @@
 # Homepage — prompt per le immagini da generare
 
-Immagini che sostituiscono i segnaposto della homepage vintage (marzo 2027).
+Immagini che sostituiscono la cassetta con il marchio e il segnaposto della
+homepage vintage (marzo 2027).
 Vanno bene per ChatGPT (generazione immagini) o Midjourney. Regole comuni:
 **nessun marchio reale** (niente POSTE, PT, Poste Italiane, Postamat, loghi),
 **niente muri di mattoni**, nessuna faccia riconoscibile, nessun testo leggibile
@@ -20,20 +21,14 @@ oltre a quello indicato.
 Chiedi poi lo sfondo trasparente (PNG). Se arriva con la scacchiera "finta"
 dipinta dentro, va bene lo stesso: la ritaglio io.
 
-## 2–4. Foto della «Visione» (verticali 4:5, bianco e nero, con grana)
-
-Stile comune da aggiungere a ogni prompt:
+## 2. «Cosa ricevi» — la busta aperta sul tavolo (orizzontale 4:3, bianco e nero)
 
 > Fotografia in bianco e nero, pellicola 35 mm anni Ottanta, grana visibile,
-> contrasto morbido, luce naturale. Formato verticale 4:5. Nessun logo, nessun
-> marchio, nessun testo leggibile, nessun muro di mattoni, volti non riconoscibili.
+> contrasto morbido, luce naturale da una finestra. Vista dall'alto su un tavolo
+> di cucina in legno: una busta posta aerea aperta con il bordo a strisce, una
+> lettera di due fogli scritta a macchina con la firma a penna, un telegramma,
+> un ritaglio di giornale, una tazzina di caffè al bordo dell'inquadratura.
+> Formato orizzontale 4:3. Nessun logo, nessun marchio, nessun testo leggibile
+> tranne la firma, niente mattoni.
 
-2. **Il postino** — «Un postino italiano in motorino visto di tre quarti da dietro,
-   su una strada di Roma con l'intonaco chiaro, una borsa di cuoio piena di
-   lettere sul portapacchi.»
-3. **La cassetta di casa** — «Le cassette delle lettere in legno e ottone
-   nell'androne di un palazzo italiano; da una spunta una busta posta aerea con
-   il bordo a strisce.»
-4. **La busta sul tavolo** — «Dall'alto, su un tavolo di legno: una busta posta
-   aerea con tre francobolli e un timbro tondo, una lettera piegata scritta a
-   mano, una tazzina di caffè al bordo.»
+Anche a colori va bene: il bianco e nero e la grana li applica la pagina.
