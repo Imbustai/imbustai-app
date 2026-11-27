@@ -1,8 +1,8 @@
 /**
  * Imbustai — vintage postal palette (Nov 2026). Muted inks on aged paper:
- * blu postale #0E3C68, rosso timbro #B5311D, giallo ocra #E5AC14,
+ * blu postale #154B8C, rosso timbro #B5311D, giallo ocra #E5AC14,
  * carta #ECE2CF, carta scura #DED3BD, inchiostro #111211. All text pairs pass
- * WCAG AA (red on paper 4.8:1, blue on paper 8.8:1).
+ * WCAG AA (red on paper 4.8:1, blue on paper 6.8:1).
  */
 import { createGlobalTheme } from '@vanilla-extract/css';
 import { vars } from './contract.css';
@@ -10,7 +10,7 @@ import { sharedValues } from './shared-values';
 
 createGlobalTheme('html[data-palette="imbustai"]:not(.dark)', vars, {
   color: {
-    brand: '#0E3C68',
+    brand: '#154B8C',
     signal: '#B5311D',
     highlight: '#E5AC14',
     surface: '#ECE2CF',
@@ -23,8 +23,8 @@ createGlobalTheme('html[data-palette="imbustai"]:not(.dark)', vars, {
     mutedForeground: '#5A5347',
     border: 'color-mix(in srgb, #111211 18%, transparent)',
     input: 'color-mix(in srgb, #111211 24%, transparent)',
-    ring: '#0E3C68',
-    primary: '#0E3C68',
+    ring: '#154B8C',
+    primary: '#154B8C',
     primaryForeground: '#F4EEE2',
     secondary: '#B5311D',
     secondaryForeground: '#F4EEE2',

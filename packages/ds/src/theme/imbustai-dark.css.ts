@@ -4,7 +4,7 @@ import { sharedValues } from './shared-values';
 
 createGlobalTheme('html[data-palette="imbustai"].dark', vars, {
   color: {
-    brand: '#8FAFD0',
+    brand: '#9BBDE6',
     signal: '#E06B52',
     highlight: '#E5AC14',
     surface: '#ECE2CF',
@@ -17,8 +17,8 @@ createGlobalTheme('html[data-palette="imbustai"].dark', vars, {
     mutedForeground: '#A49B8B',
     border: 'color-mix(in srgb, #ECE2CF 14%, transparent)',
     input: 'color-mix(in srgb, #ECE2CF 20%, transparent)',
-    ring: '#8FAFD0',
-    primary: '#8FAFD0',
+    ring: '#9BBDE6',
+    primary: '#9BBDE6',
     primaryForeground: '#151412',
     secondary: '#E06B52',
     secondaryForeground: '#151412',

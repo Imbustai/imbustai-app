@@ -9,7 +9,7 @@
   --print-paper: #f4eee2;
   --print-paper-dark: #ded3bd;
   --print-ink: #111211;
-  --print-blue: #0e3c68;
+  --print-blue: #154b8c;
   --print-red: #b5311d;
   --print-yellow: #e5ac14;
   --paper: var(--print-paper);
@@ -893,7 +893,7 @@
 
 /* In the dark theme the blue fields go deep, not light. */
 :global(.dark) :is(.receive, .footer) {
-  --field: #10263d;
+  --field: #16345e;
 }
 
 /* ---------- Stamps on the fields ---------- */
