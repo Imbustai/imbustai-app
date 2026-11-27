@@ -2,305 +2,179 @@ import { useId } from 'react';
 import styles from './home-landing.module.css';
 
 /**
- * Flat postal drawings that stand in for the photographs and films still to be
- * produced. All of them are decorative: the text next to them carries the
- * meaning, so they are hidden from assistive technology.
+ * Printed postal objects: the hero envelope and the three posters of the
+ * «Visione» wall. They keep the printed (light) inks in both themes, like a
+ * real sheet of paper would. All decorative: the page text carries the meaning.
  */
 
-function AirmailPattern({ id }: { id: string }) {
+function Perforated({
+  x,
+  y,
+  size,
+  inset,
+  className,
+}: {
+  x: number;
+  y: number;
+  size: number;
+  inset: number;
+  className: string;
+}) {
+  const id = useId();
+  const count = 6;
+  const step = size / count;
+  const holes: [number, number][] = [];
+  for (let i = 0; i <= count; i += 1) {
+    holes.push([x + i * step, y], [x + i * step, y + size], [x, y + i * step], [x + size, y + i * step]);
+  }
   return (
-    <pattern id={id} width="40" height="12" patternUnits="userSpaceOnUse">
-      <path d="M4 12 L12 0 H22 L14 12 Z" className={styles.artRed} />
-      <path d="M24 12 L32 0 H42 L34 12 Z" className={styles.artBlue} />
-      <path d="M-16 12 L-8 0 H2 L-6 12 Z" className={styles.artBlue} />
-    </pattern>
+    <>
+      <defs>
+        <mask id={id}>
+          <rect x={x} y={y} width={size} height={size} fill="#fff" />
+          {holes.map(([cx, cy], index) => (
+            <circle key={index} cx={cx} cy={cy} r={step * 0.28} fill="#000" />
+          ))}
+          <rect x={x + inset} y={y + inset} width={size - inset * 2} height={size - inset * 2} fill="#000" />
+        </mask>
+      </defs>
+      <rect x={x} y={y} width={size} height={size} className={className} mask={`url(#${id})`} />
+    </>
   );
 }
 
-function Postmark({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
+function Postmark({ x, y, city, date }: { x: number; y: number; city: string; date: string }) {
+  const id = useId();
   return (
-    <g
-      transform={`translate(${x} ${y}) scale(${size})`}
-      className={styles.artInkStroke}
-      fill="none"
-      strokeWidth="2"
-    >
-      <circle r="30" />
-      <circle r="21" strokeWidth="1.2" />
-      <path d="M-11 -4 H11 M-11 4 H11" strokeWidth="1.6" />
-      <path d="M28 -16 q14 -8 28 0 t28 0 M30 -5 q14 -8 28 0 t28 0 M30 6 q14 -8 28 0 t28 0 M28 17 q14 -8 28 0 t28 0" />
+    <g transform={`translate(${x} ${y}) rotate(-12)`} className={styles.pInkStroke} fill="none">
+      <defs>
+        <path id={`${id}-t`} d="M-30 0 A30 30 0 0 1 30 0" />
+        <path id={`${id}-b`} d="M-33 3 A33 33 0 0 0 33 3" />
+      </defs>
+      <circle r="44" strokeWidth="3" />
+      <circle r="24" strokeWidth="1.6" />
+      <path
+        d="M42 -26 q12 -7 24 0 t24 0 t24 0 M46 -9 q12 -7 24 0 t24 0 t24 0 M46 8 q12 -7 24 0 t24 0 t24 0 M42 25 q12 -7 24 0 t24 0 t24 0"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <g stroke="none" className={styles.pInkText}>
+        <text fontSize="13" letterSpacing="3">
+          <textPath href={`#${id}-t`} startOffset="50%" textAnchor="middle">
+            {city}
+          </textPath>
+        </text>
+        <text fontSize="11" letterSpacing="2">
+          <textPath href={`#${id}-b`} startOffset="50%" textAnchor="middle" dominantBaseline="hanging">
+            {date}
+          </textPath>
+        </text>
+        <text y="4" fontSize="10" letterSpacing="1.5" textAnchor="middle">
+          IMBUSTAI
+        </text>
+      </g>
     </g>
   );
 }
 
-function Stamp({ x, y, w = 52, h = 64 }: { x: number; y: number; w?: number; h?: number }) {
+/** An open airmail envelope with the first letter sticking out. */
+export function HeroEnvelopeArt({ lines }: { lines: string[] }) {
+  const stripes = useId();
+  const pocket = useId();
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect width={w} height={h} className={styles.artBlue} />
-      <rect
-        x="-2"
-        y="-2"
-        width={w + 4}
-        height={h + 4}
-        fill="none"
-        className={styles.artPaperStroke}
-        strokeWidth="5"
-        strokeDasharray="0.1 8"
-        strokeLinecap="round"
-      />
-      <rect x="8" y="8" width={w - 16} height={h - 16} className={styles.artPaper} />
-      <path
-        d={`M${w / 2 - 9} ${h / 2 + 12} V${h / 2 - 12} M${w / 2} ${h / 2 + 12} V${h / 2 - 12} l9 12 l-9 12`}
-        fill="none"
-        className={styles.artRedStroke}
-        strokeWidth="4"
-      />
-    </g>
-  );
-}
-
-export function EnvelopeArt({ to, from }: { to?: string; from?: string }) {
-  const id = useId();
-  return (
-    <svg viewBox="0 0 440 290" className={styles.art} aria-hidden focusable="false">
+    <svg viewBox="0 0 560 470" className={styles.art} aria-hidden focusable="false">
       <defs>
-        <AirmailPattern id={id} />
+        <pattern id={stripes} width="56" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+          <path d="M0 16 L10 0 H24 L14 16 Z" className={styles.pRed} />
+          <path d="M28 16 L38 0 H52 L42 16 Z" className={styles.pBlue} />
+        </pattern>
+        <clipPath id={pocket}>
+          <path d="M30 214 L280 340 L530 214 V446 H30 Z" />
+        </clipPath>
       </defs>
-      <rect x="6" y="6" width="428" height="278" className={styles.artPaper} />
-      <rect
-        x="12"
-        y="12"
-        width="416"
-        height="266"
-        fill="none"
-        stroke={`url(#${id})`}
-        strokeWidth="12"
-      />
-      <rect
-        x="6"
-        y="6"
-        width="428"
-        height="278"
-        fill="none"
-        className={styles.artInkStroke}
-        strokeWidth="2"
-      />
-      <Stamp x={346} y={40} />
-      <Postmark x={300} y={84} />
-      {to ? (
-        <text x="60" y="170" className={styles.artHand}>
-          {to}
+
+      <g transform="rotate(-3 280 330)">
+        {/* Back of the envelope */}
+        <rect x="30" y="214" width="500" height="232" className={`${styles.pPaperDark} ${styles.pInkStroke}`} strokeWidth="2" />
+        <path d="M30 214 L280 92 L530 214 Z" className={`${styles.pPaperDark} ${styles.pInkStroke}`} strokeWidth="2" strokeLinejoin="round" />
+
+        {/* The letter */}
+        <g transform="rotate(4 290 200)">
+          <rect x="120" y="40" width="330" height="330" className={`${styles.pPaper} ${styles.pInkStroke}`} strokeWidth="2" />
+          {lines.map((line, index) => (
+            <text key={index} x="150" y={104 + index * 42} className={styles.pHand}>
+              {line}
+            </text>
+          ))}
+          <Perforated x={352} y={62} size={74} inset={10} className={styles.pRed} />
+          <path d="M374 112 V84 l12 10 l12 -10 V112" fill="none" className={styles.pRedStroke} strokeWidth="3.5" />
+          <Postmark x={346} y={150} city="ROMA" date="12·5·87" />
+        </g>
+
+        {/* Front pocket with airmail edge */}
+        <path d="M30 214 L280 340 L530 214 V446 H30 Z" className={`${styles.pPaper} ${styles.pInkStroke}`} strokeWidth="2" strokeLinejoin="round" />
+        <g clipPath={`url(#${pocket})`}>
+          <rect x="30" y="430" width="500" height="16" fill={`url(#${stripes})`} />
+          <rect x="30" y="214" width="16" height="232" fill={`url(#${stripes})`} />
+          <rect x="514" y="214" width="16" height="232" fill={`url(#${stripes})`} />
+        </g>
+        <path d="M30 214 L280 340 L530 214" fill="none" className={styles.pInkStroke} strokeWidth="2" />
+      </g>
+    </svg>
+  );
+}
+
+export function SignPoster({ word }: { word: string }) {
+  return (
+    <svg viewBox="0 0 300 375" className={styles.art} aria-hidden focusable="false">
+      <rect width="300" height="375" className={styles.pBlue} />
+      <rect x="14" y="14" width="272" height="347" fill="none" className={styles.pPaperStroke} strokeWidth="2" opacity="0.5" />
+      <text x="34" y="150" className={styles.pPosterText} fontSize="104" textLength="232" lengthAdjust="spacingAndGlyphs">
+        {word}
+      </text>
+      <path d="M40 252 H210 V222 L262 262 L210 302 V272 H40 Z" className={styles.pPaper} />
+    </svg>
+  );
+}
+
+export function EspressoPoster({ tagline }: { tagline: string }) {
+  return (
+    <svg viewBox="0 0 300 375" className={styles.art} aria-hidden focusable="false">
+      <rect width="300" height="375" className={styles.pRed} />
+      <text x="150" y="104" textAnchor="middle" className={styles.pPosterText} fontSize="84" textLength="250" lengthAdjust="spacingAndGlyphs">
+        ESPRESSO
+      </text>
+      {/* A letter flying out, with speed lines */}
+      <g transform="rotate(-14 160 220)">
+        <rect x="104" y="160" width="130" height="96" className={`${styles.pPaper} ${styles.pInkStroke}`} strokeWidth="3" />
+        <path d="M104 160 L169 206 L234 160" fill="none" className={styles.pInkStroke} strokeWidth="3" strokeLinejoin="round" />
+        <path d="M48 180 H88 M34 206 H88 M54 232 H88" className={styles.pPaperStroke} strokeWidth="6" strokeLinecap="round" />
+      </g>
+      <text x="150" y="330" textAnchor="middle" className={styles.pPosterText} fontSize="24" letterSpacing="2">
+        {tagline}
+      </text>
+    </svg>
+  );
+}
+
+export function NoticePoster({ title, subtitle, lines }: { title: string; subtitle: string; lines: string[] }) {
+  return (
+    <svg viewBox="0 0 300 375" className={styles.art} aria-hidden focusable="false">
+      <rect width="300" height="375" className={styles.pYellow} />
+      <rect x="14" y="14" width="272" height="347" fill="none" className={styles.pInkStroke} strokeWidth="3" />
+      <text x="150" y="104" textAnchor="middle" className={styles.pInkPoster} fontSize="78">
+        {title}
+      </text>
+      <text x="150" y="138" textAnchor="middle" className={styles.pInkPoster} fontSize="24" letterSpacing="3">
+        {subtitle}
+      </text>
+      <path d="M44 160 H256" className={styles.pInkStroke} strokeWidth="2.5" />
+      {lines.map((line, index) => (
+        <text key={index} x="150" y={204 + index * 40} textAnchor="middle" className={styles.pInkPoster} fontSize="34">
+          {line}
         </text>
-      ) : null}
-      <path
-        d="M60 190 H250 M60 214 H220 M60 238 H180"
-        className={styles.artInkStroke}
-        strokeWidth="2"
-        opacity="0.45"
-      />
-      {from ? (
-        <text x="40" y="52" className={styles.artSmall}>
-          {from}
-        </text>
-      ) : null}
-    </svg>
-  );
-}
-
-export function LetterArt() {
-  return (
-    <svg viewBox="0 0 240 180" className={styles.art} aria-hidden focusable="false">
-      <rect x="40" y="8" width="160" height="164" className={styles.artPaper} />
-      <rect
-        x="40"
-        y="8"
-        width="160"
-        height="164"
-        fill="none"
-        className={styles.artInkStroke}
-        strokeWidth="2"
-      />
-      <path d="M58 34 H110" className={styles.artBlueStroke} strokeWidth="4" />
-      <path
-        d="M58 58 H182 M58 74 H182 M58 90 H170 M58 106 H182 M58 122 H140"
-        className={styles.artInkStroke}
-        strokeWidth="2"
-        opacity="0.5"
-      />
-      <path
-        d="M120 152 q10 -16 18 -2 t16 -2 t18 2"
-        fill="none"
-        className={styles.artRedStroke}
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-export function CatalogueArt() {
-  return (
-    <svg viewBox="0 0 240 180" className={styles.art} aria-hidden focusable="false">
-      <g strokeWidth="2">
-        <rect x="26" y="34" width="84" height="116" className={styles.artBlue} />
-        <rect x="78" y="22" width="84" height="128" className={styles.artRed} />
-        <rect x="130" y="34" width="84" height="116" className={styles.artYellow} />
-        <rect x="90" y="40" width="60" height="6" className={styles.artPaper} />
-        <rect x="90" y="54" width="40" height="6" className={styles.artPaper} />
-        <circle cx="120" cy="104" r="20" className={styles.artPaper} />
-        <path d="M120 92 v14 M120 113 v1" className={styles.artInkStroke} strokeWidth="4" />
-      </g>
-    </svg>
-  );
-}
-
-export function ReplyArt() {
-  return (
-    <svg viewBox="0 0 240 180" className={styles.art} aria-hidden focusable="false">
-      <rect
-        x="74"
-        y="8"
-        width="92"
-        height="164"
-        rx="10"
-        className={`${styles.artPaper} ${styles.artInkStroke}`}
-        strokeWidth="3"
-      />
-      <path
-        d="M88 40 H152 M88 56 H152 M88 72 H138 M88 88 H150 M88 104 H120"
-        className={styles.artInkStroke}
-        strokeWidth="2"
-        opacity="0.5"
-      />
-      <path d="M124 104 v-10" className={styles.artRedStroke} strokeWidth="3" />
-      <rect x="88" y="132" width="64" height="24" className={styles.artBlue} />
-      <path
-        d="M110 144 H130 M124 138 l6 6 l-6 6"
-        fill="none"
-        className={styles.artPaperStroke}
-        strokeWidth="3"
-      />
-    </svg>
-  );
-}
-
-export function PostboxArt() {
-  return (
-    <svg viewBox="0 0 240 180" className={styles.art} aria-hidden focusable="false">
-      <path d="M70 172 V30 q0 -18 18 -18 h64 q18 0 18 18 V172 Z" className={styles.artRed} />
-      <rect x="88" y="40" width="64" height="12" className={styles.artInk} />
-      <rect x="92" y="72" width="56" height="40" className={styles.artPaper} />
-      <path
-        d="M100 84 H140 M100 94 H132 M100 102 H124"
-        className={styles.artInkStroke}
-        strokeWidth="2"
-      />
-      <rect x="112" y="132" width="16" height="22" className={styles.artYellow} />
-      <g transform="rotate(-14 150 30)">
-        <rect x="118" y="14" width="64" height="40" className={styles.artPaper} />
-        <rect
-          x="118"
-          y="14"
-          width="64"
-          height="40"
-          fill="none"
-          className={styles.artInkStroke}
-          strokeWidth="2"
-        />
-        <rect x="164" y="20" width="12" height="14" className={styles.artBlue} />
-      </g>
-    </svg>
-  );
-}
-
-/** Everything a Player finds in the letterbox, laid out flat on a table. */
-export function FlatLayArt() {
-  const id = useId();
-  return (
-    <svg viewBox="0 0 640 440" className={styles.art} aria-hidden focusable="false">
-      <defs>
-        <AirmailPattern id={id} />
-      </defs>
-      {/* newspaper clipping */}
-      <g transform="rotate(7 500 300)">
-        <rect x="420" y="210" width="180" height="200" className={styles.artPaper} />
-        <rect x="434" y="224" width="152" height="16" className={styles.artInk} />
-        <rect x="434" y="250" width="70" height="60" className={styles.artInk} opacity="0.25" />
-        <path
-          d="M514 254 H586 M514 268 H586 M514 282 H586 M514 296 H572 M434 324 H586 M434 338 H586 M434 352 H586 M434 366 H586 M434 380 H540"
-          className={styles.artInkStroke}
-          strokeWidth="2"
-          opacity="0.5"
-        />
-      </g>
-      {/* letter */}
-      <g transform="rotate(-5 250 220)">
-        <rect x="120" y="30" width="270" height="360" className={styles.artPaper} />
-        <rect
-          x="120"
-          y="30"
-          width="270"
-          height="360"
-          fill="none"
-          className={styles.artInkStroke}
-          strokeWidth="2"
-        />
-        <path d="M148 68 H240" className={styles.artBlueStroke} strokeWidth="5" />
-        <path
-          d="M148 108 H362 M148 130 H362 M148 152 H340 M148 174 H362 M148 196 H362 M148 218 H300 M148 256 H362 M148 278 H362 M148 300 H330"
-          className={styles.artInkStroke}
-          strokeWidth="2"
-          opacity="0.5"
-        />
-        <path
-          d="M270 350 q14 -22 26 -2 t24 -2 t26 2"
-          fill="none"
-          className={styles.artRedStroke}
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-      </g>
-      {/* telegram */}
-      <g transform="rotate(-9 470 110)">
-        <rect x="360" y="60" width="230" height="110" className={styles.artYellow} />
-        <rect x="372" y="72" width="90" height="12" className={styles.artInk} />
-        <path
-          d="M372 104 H578 M372 124 H578 M372 144 H500"
-          className={styles.artInkStroke}
-          strokeWidth="4"
-          strokeDasharray="26 8"
-        />
-      </g>
-      {/* envelope */}
-      <g transform="rotate(4 180 320)">
-        <rect x="20" y="230" width="320" height="190" className={styles.artPaper} />
-        <rect
-          x="26"
-          y="236"
-          width="308"
-          height="178"
-          fill="none"
-          stroke={`url(#${id})`}
-          strokeWidth="12"
-        />
-        <rect
-          x="20"
-          y="230"
-          width="320"
-          height="190"
-          fill="none"
-          className={styles.artInkStroke}
-          strokeWidth="2"
-        />
-        <Stamp x={268} y={254} w={44} h={54} />
-        <Postmark x={228} y={292} size={0.8} />
-        <path
-          d="M60 340 H200 M60 360 H180 M60 380 H150"
-          className={styles.artInkStroke}
-          strokeWidth="2"
-          opacity="0.5"
-        />
-      </g>
+      ))}
+      <path d="M44 318 H256" className={styles.pInkStroke} strokeWidth="2.5" />
     </svg>
   );
 }

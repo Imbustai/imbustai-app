@@ -3,201 +3,187 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@imbustai/i18n';
-import { Button, Typography } from '@imbustai/ds';
+import { Button } from '@imbustai/ds';
 import { christmasUrl, signupUrl } from '@/lib/site';
+import { EspressoPoster, HeroEnvelopeArt, NoticePoster, SignPoster } from './postal-art';
 import {
-  CatalogueArt,
-  EnvelopeArt,
-  FlatLayArt,
-  LetterArt,
-  PostboxArt,
-  ReplyArt,
-} from './postal-art';
-import { StoryEngine } from './story-engine';
-import { VISUAL_BRIEFS } from './visual-briefs';
+  AirmailIcon,
+  ArrowIcon,
+  EnvelopeIcon,
+  EspressoIcon,
+  LetterIcon,
+  PostmarkIcon,
+  RegisteredIcon,
+  StampFrameIcon,
+  TargetIcon,
+} from './postal-icons';
 import styles from './home-landing.module.css';
 
-const STEP_ART = [
-  { art: <CatalogueArt />, brief: VISUAL_BRIEFS.stepChoose },
-  { art: <LetterArt />, brief: VISUAL_BRIEFS.stepReceive },
-  { art: <ReplyArt />, brief: VISUAL_BRIEFS.stepReply },
-  { art: <PostboxArt />, brief: VISUAL_BRIEFS.stepNext },
+const STEP_ICONS: ReactNode[] = [
+  <EnvelopeIcon key="envelope" />,
+  <LetterIcon key="letter" />,
+  <StampFrameIcon key="stamp" />,
+  <PostmarkIcon key="postmark" />,
+  <ArrowIcon key="arrow" />,
+];
+
+const WHY_ICONS: ReactNode[] = [
+  <TargetIcon key="target" />,
+  <RegisteredIcon key="registered" />,
+  <AirmailIcon key="airmail" />,
+  <EspressoIcon key="espresso" />,
 ];
 
 export function HomeLanding() {
   const { t, tArray } = useTranslation();
-  const factTerms = tArray('landing.facts.terms');
-  const factValues = tArray('landing.facts.values');
   const stepTitles = tArray('landing.steps.titles');
   const stepBodies = tArray('landing.steps.bodies');
-  const itemTitles = tArray('landing.receive.itemTitles');
-  const itemBodies = tArray('landing.receive.itemBodies');
+  const whyTitles = tArray('landing.why.titles');
+  const whyBodies = tArray('landing.why.bodies');
+  const photoNotes = tArray('landing.vision.photoNotes');
 
   return (
     <main className={styles.page}>
-      {/* 1 — What Imbustai is, at a glance */}
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={`${styles.wrap} ${styles.heroGrid}`}>
-          <div>
-            <p className={styles.kicker}>{t('landing.hero.kicker')}</p>
+          <div className={styles.heroText}>
             <h1 id="hero-title" className={styles.heroTitle}>
               {t('landing.hero.headlineLead')}{' '}
-              <span className={styles.heroAccent}>
-                {t('landing.hero.headlineAccent')}
-              </span>
+              <span className={styles.heroAccent}>{t('landing.hero.headlineAccent')}</span>
             </h1>
-            <p className={styles.heroDefinition}>{t('landing.hero.definition')}</p>
+            <p className={styles.heroBody}>{t('landing.hero.body')}</p>
             <div className={styles.actions}>
               <Button size="lg" asChild>
                 <Link href={signupUrl}>{t('landing.hero.ctaPrimary')}</Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="#how-it-works">{t('landing.hero.ctaSecondary')}</a>
-              </Button>
+              <a href="#how-it-works" className={styles.textLink}>
+                {t('landing.hero.ctaSecondary')}
+              </a>
             </div>
           </div>
           <div className={styles.heroVisual}>
-            <VisualSlot brief={VISUAL_BRIEFS.hero}>
-              <EnvelopeArt
-                to={t('landing.hero.envelopeTo')}
-                from={t('landing.hero.envelopeFrom')}
-              />
-            </VisualSlot>
+            <HeroEnvelopeArt lines={tArray('landing.hero.letterLines')} />
           </div>
-        </div>
-
-        <div className={styles.wrap}>
-          <dl className={styles.facts} aria-label={t('landing.facts.label')}>
-            {factTerms.map((term, index) => (
-              <div key={index} className={styles.fact}>
-                <dt className={styles.factTerm}>{term}</dt>
-                <dd className={styles.factValue}>{factValues[index]}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
       <div className={styles.airmail} aria-hidden />
 
-      <section
-        id="how-it-works"
-        className={styles.steps}
-        aria-labelledby="steps-title"
-      >
+      <section id="how-it-works" className={styles.section} aria-labelledby="steps-title">
         <div className={styles.wrap}>
           <h2 id="steps-title" className={styles.sectionTitle}>
             {t('landing.steps.title')}
           </h2>
-          <ol className={styles.stepList} aria-label={t('landing.steps.navLabel')}>
+          <ol className={styles.steps}>
             {stepTitles.map((title, index) => (
               <li key={index} className={styles.step}>
-                <span className={styles.stepNumber} aria-hidden>
-                  {index + 1}
-                </span>
-                <VisualSlot brief={STEP_ART[index]?.brief ?? ''} compact>
-                  {STEP_ART[index]?.art}
-                </VisualSlot>
-                <h3 className={styles.stepTitle}>{title}</h3>
-                <Typography variant="body" tone="muted">
-                  {stepBodies[index]}
-                </Typography>
+                <div className={styles.stepIcon}>{STEP_ICONS[index]}</div>
+                <h3 className={styles.stepTitle}>
+                  <span className={styles.stepNumber}>{index + 1}.</span> {title}
+                </h3>
+                <p className={styles.stepBody}>{stepBodies[index]}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 2 — What you receive */}
-      <section className={styles.receive} aria-labelledby="receive-title">
-        <div className={`${styles.wrap} ${styles.receiveGrid}`}>
-          <div>
-            <p className={styles.kickerOnField}>{t('landing.receive.kicker')}</p>
-            <h2 id="receive-title" className={styles.receiveTitle}>
-              {t('landing.receive.title')}
-            </h2>
-            <p className={styles.receiveBody}>{t('landing.receive.body')}</p>
-          </div>
-          <VisualSlot brief={VISUAL_BRIEFS.receive} onField>
-            <FlatLayArt />
-          </VisualSlot>
-        </div>
-
+      <section className={`${styles.section} ${styles.sectionRuled}`} aria-labelledby="why-title">
         <div className={styles.wrap}>
-          <ul className={styles.items}>
-            {itemTitles.map((title, index) => (
-              <li key={index} className={styles.item}>
-                <h3 className={styles.itemTitle}>{title}</h3>
-                <p className={styles.itemBody}>{itemBodies[index]}</p>
+          <h2 id="why-title" className={styles.sectionTitle}>
+            {t('landing.why.title')}
+          </h2>
+          <ul className={styles.why}>
+            {whyTitles.map((title, index) => (
+              <li key={index} className={styles.whyItem}>
+                <div className={styles.whyIcon}>{WHY_ICONS[index]}</div>
+                <h3 className={styles.whyTitle}>{title}</h3>
+                <p className={styles.whyBody}>{whyBodies[index]}</p>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
 
-          <div className={styles.receiveFoot}>
-            <figure className={styles.postcard}>
-              <blockquote className={styles.postcardQuote}>
-                {t('landing.receive.quote')}
-              </blockquote>
-              <figcaption className={styles.postcardSource}>
-                {t('landing.receive.quoteSource')}
-              </figcaption>
-            </figure>
-            <div className={styles.receiveActions}>
-              <div className={styles.actions}>
-                <Button size="lg" variant="accent" asChild>
-                  <Link href={signupUrl}>{t('landing.receive.ctaPrimary')}</Link>
-                </Button>
-                <Button size="lg" variant="secondary" asChild>
-                  <Link href={christmasUrl}>{t('landing.receive.ctaGift')}</Link>
-                </Button>
-              </div>
-              <p className={styles.giftNote}>{t('landing.receive.giftNote')}</p>
+      <section className={`${styles.section} ${styles.sectionRuled}`} aria-labelledby="vision-title">
+        <div className={`${styles.wrap} ${styles.visionGrid}`}>
+          <div className={styles.visionText}>
+            <h2 id="vision-title" className={styles.kicker}>
+              {t('landing.vision.title')}
+            </h2>
+            <p className={styles.visionBody}>{t('landing.vision.body')}</p>
+          </div>
+          <div className={styles.wall}>
+            <PhotoSlot note={photoNotes[0] ?? ''} label={t('landing.vision.placeholder')} />
+            <div className={styles.poster}>
+              <SignPoster word={t('landing.vision.signWord')} />
             </div>
+            <PhotoSlot note={photoNotes[1] ?? ''} label={t('landing.vision.placeholder')} />
+            <div className={styles.poster}>
+              <EspressoPoster tagline={t('landing.vision.espressoTagline')} />
+            </div>
+            <div className={styles.poster}>
+              <NoticePoster
+                title={t('landing.vision.noticeTitle')}
+                subtitle={t('landing.vision.noticeSubtitle')}
+                lines={tArray('landing.vision.noticeLines')}
+              />
+            </div>
+            <PhotoSlot note={photoNotes[2] ?? ''} label={t('landing.vision.placeholder')} />
           </div>
         </div>
       </section>
 
-      {/* 3 — How the story answers */}
-      <StoryEngine />
+      <section className={styles.band} aria-labelledby="band-title">
+        <div className={`${styles.wrap} ${styles.bandGrid}`}>
+          <div>
+            <h2 id="band-title" className={styles.bandTitle}>
+              {t('landing.band.title')}
+            </h2>
+            <p className={styles.bandBody}>{t('landing.band.body')}</p>
+          </div>
+          <div className={styles.bandActions}>
+            <div className={styles.actions}>
+              <Button size="lg" variant="secondary" asChild>
+                <Link href={signupUrl}>{t('landing.band.ctaPrimary')}</Link>
+              </Button>
+              <Button size="lg" variant="accent" asChild>
+                <Link href={christmasUrl}>{t('landing.band.ctaGift')}</Link>
+              </Button>
+            </div>
+            <p className={styles.bandNote}>{t('landing.band.giftNote')}</p>
+          </div>
+        </div>
+      </section>
 
-      <div className={styles.airmail} aria-hidden />
       <footer className={styles.footer}>
-        <p className={styles.footerName}>Imbustai</p>
-        <p className={styles.footerTagline}>{t('landing.footer.tagline')}</p>
+        <div className={`${styles.wrap} ${styles.footerRow}`}>
+          <p className={styles.footerName}>Imbustai</p>
+          <p className={styles.footerTagline}>{t('landing.footer.tagline')}</p>
+          <Link href="/shop" className={styles.footerLink}>
+            {t('nav.shop')}
+          </Link>
+        </div>
       </footer>
+      <div className={styles.airmail} aria-hidden />
     </main>
   );
 }
 
 /**
- * A slot for a visual that is still to be produced: the drawing mimics it and
- * the caption carries the brief. Swap the children for the real image or film
- * and drop the brief when it exists.
+ * Where a black-and-white photograph goes. There are no usable photos yet (the
+ * reference shots show real postal brands), so this is a declared placeholder:
+ * grey paper with grain and the brief of the photo it waits for. When a photo
+ * exists, render it inside `.photo`: the CSS turns it black and white and adds
+ * the same grain.
  */
-function VisualSlot({
-  brief,
-  children,
-  compact,
-  onField,
-}: {
-  brief: string;
-  children: ReactNode;
-  compact?: boolean;
-  onField?: boolean;
-}) {
+function PhotoSlot({ note, label }: { note: string; label: string }) {
   return (
-    <figure
-      className={styles.visual}
-      data-compact={compact || undefined}
-      data-on-field={onField || undefined}
-    >
-      <div className={styles.visualArt}>{children}</div>
-      <div className={styles.visualBrief}>
-        <details>
-          <summary className={styles.visualTag}>Visual da produrre</summary>
-          <p className={styles.visualText}>{brief}</p>
-        </details>
-      </div>
+    <figure className={`${styles.photo} ${styles.photoPlaceholder}`}>
+      <figcaption className={styles.photoCaption}>
+        <span className={styles.photoTag}>{label}</span>
+        <span>{note}</span>
+      </figcaption>
     </figure>
   );
 }

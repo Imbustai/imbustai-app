@@ -216,109 +216,74 @@
   },
   "landing": {
     "hero": {
-      "kicker": "Slow post · Stories by correspondence",
-      "headlineLead": "Someone has started",
-      "headlineAccent": "writing to you.",
-      "definition": "Imbustai is a story you live by post. The characters write you real letters that arrive at your home. You reply in your own words, and the story changes with what you write.",
+      "headlineLead": "Stories worth",
+      "headlineAccent": "waiting for.",
+      "body": "Real letters, delivered to your door. Reply in your own words, and the story changes with what you write.",
       "ctaPrimary": "Join the first test",
       "ctaSecondary": "See how it works",
-      "envelopeTo": "For you",
-      "envelopeFrom": "From someone you don’t know yet"
-    },
-    "facts": {
-      "label": "Imbustai in short",
-      "terms": [
-        "What it is",
-        "What you buy",
-        "What it feels like"
-      ],
-      "values": [
-        "A tale told by correspondence. You don’t read it: you’re in it.",
-        "One complete story. The letters arrive at your home, one at a time.",
-        "A mystery to live slowly: you wait, open, reply. And the plot moves with you."
+      "letterLines": [
+        "Dear reader,",
+        "your story",
+        "starts here."
       ]
     },
     "steps": {
-      "title": "How it works, in four moves",
-      "navLabel": "The four steps",
+      "title": "How it works",
       "titles": [
-        "Pick a story",
-        "Receive a real letter",
+        "Choose",
+        "Receive",
         "Reply",
-        "Find out what happens next"
+        "Wait",
+        "Discover"
       ],
       "bodies": [
-        "Each story has its own world, its characters and a secret.",
-        "Envelope, stamp, postmark. In your letterbox, with your name on it.",
-        "Write what you like, to whoever you like. No ready-made answers.",
-        "The next letter takes into account what you wrote. And it makes you wait."
+        "The story that calls you. Each has its own world and a secret.",
+        "The first letter, at your door. Envelope, stamp, postmark.",
+        "In your own words, to whoever you like. No ready-made answers.",
+        "The next letter is on its way. It takes its time.",
+        "What happens next: the story remembers what you wrote."
       ]
     },
-    "receive": {
-      "kicker": "What you receive",
-      "title": "In your letterbox, among the bills, there’s a letter for you.",
-      "body": "You open it standing in the kitchen. Someone is asking for your help, and knows your name. From then on, every time you walk past the letterbox, you look inside.",
-      "itemTitles": [
-        "The envelope",
-        "The letter",
-        "The dispatches",
-        "The wait"
+    "why": {
+      "title": "Why Imbustai",
+      "titles": [
+        "Written to you",
+        "Paper that lasts",
+        "The worth of waiting",
+        "When it speeds up"
       ],
-      "itemBodies": [
-        "Stamped, postmarked, addressed to you. To be opened by hand.",
-        "Real paper and the voice of whoever is writing. To reread, to keep.",
-        "Telegrams and newspaper clippings, when the story speeds up.",
-        "The best part. You don’t know when the next one arrives."
+      "bodies": [
+        "The characters know your name and remember what you wrote to them.",
+        "Letters to open by hand, to reread, to keep.",
+        "One letter at a time. The best part is not knowing when it arrives.",
+        "Telegrams and newspaper clippings, when the story runs."
+      ]
+    },
+    "vision": {
+      "title": "Vision",
+      "body": "Imbustai is a story by correspondence. An author writes the opening, the twists and the endings; you step in by writing. We bring back the pleasure of a real letter, and the time it takes to arrive.",
+      "placeholder": "Placeholder photo",
+      "photoNotes": [
+        "A postman on a scooter, 1980s, black and white.",
+        "A building's letterbox with an envelope sticking out.",
+        "An airmail envelope with stamps and postmarks, on a wooden table."
       ],
-      "quote": "“I didn’t think I’d actually wait for the next letter.”",
-      "quoteSource": "A reader from the first test",
+      "signWord": "LETTERE",
+      "espressoTagline": "PIÙ VELOCE DELLA PAROLA",
+      "noticeTitle": "AVVISO",
+      "noticeSubtitle": "AI LETTORI",
+      "noticeLines": [
+        "LE LETTERE",
+        "ARRIVANO",
+        "UNA ALLA VOLTA"
+      ]
+    },
+    "band": {
+      "title": "Ready to begin?",
+      "body": "The first letter is only waiting for your address.",
       "ctaPrimary": "Join the first test",
       "ctaGift": "Give it for Christmas",
-      "giftNote": "A present that doesn’t end on the 25th: it keeps arriving."
-    },
-    "engine": {
-      "kicker": "The story engine",
-      "title": "How does a story write back?",
-      "body": "Every letter you write moves something. The characters remember what you told them, react, sometimes lie. Try it: this is the first letter of a story.",
-      "demoLabel": "Try it",
-      "letterFrom": "Letter from Elena",
-      "letterText": "I found a key in my father’s drawer. It opens no door in our house. You knew him better than I did: what should I do?",
-      "choicePrompt": "What do you reply?",
-      "choiceLabels": [
-        "“Look in the cellar.”",
-        "“Ask your mother.”",
-        "“Put it back.”"
-      ],
-      "replyFrom": "Elena writes back",
-      "replyEmpty": "Pick a reply and watch which road the story takes.",
-      "replies": [
-        "I went down last night. Behind the bottles there is a door I had never seen. The key turns. I didn’t have the courage to open it alone.",
-        "I asked her at dinner. She put down her fork and said: “That key should have been burned.” Then she didn’t speak again.",
-        "I put it back, as you said. This morning the drawer was empty. Someone else in this house knows about the key."
-      ],
-      "routeLabels": [
-        "The cellar",
-        "The mother",
-        "The drawer"
-      ],
-      "nodeStart": "The key",
-      "nodeTwist": "The twist",
-      "nodeEnd": "The ending",
-      "timelineAria": "Diagram of the story: one letter leads to three different roads, which meet again at a twist written by the author and continue towards the ending.",
-      "timelineCaption": "Three replies, three roads. But the twist and the ending were written by an author: you get there anyway, in your own way.",
-      "demoNote": "Here you pick one of three replies. In the real story you write whatever you want.",
-      "pointTitles": [
-        "Write in your own words",
-        "Every character has a mind of their own",
-        "An author holds the thread"
-      ],
-      "pointBodies": [
-        "No options A, B, C. Ask questions, accuse, comfort, change the subject: the story follows you.",
-        "Each one knows only what they lived through and what you wrote to them. Tell one a secret, and the others don’t know it.",
-        "The beginning, the twists and the endings are written by a person. Nobody lives the same story as you, but every one makes sense."
-      ],
-      "ctaTitle": "The first letter is only waiting for your address.",
-      "cta": "Join the first test"
+      "giftNote": "A gift that doesn’t end on the 25th: it keeps arriving."
     },
     "footer": {
       "tagline": "Stories worth waiting for."

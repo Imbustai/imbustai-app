@@ -1,102 +1,134 @@
-/* Homepage — Italian modernist postal graphics. Colours and fonts come from
-   the DS tokens (--ds-*), so the light and dark themes both work. */
+/* Homepage — vintage Italian postal style: aged paper, muted postal inks,
+   condensed headings, line icons. Colours come from the DS tokens (--ds-*),
+   so light and dark both work. Printed objects (hero envelope, posters) keep
+   the printed inks in both themes. */
 
 .page {
-  --paper: var(--ds-color-surface);
-  --ink: var(--ds-color-contrast);
   --heading: var(--ds-typography-font-family-heading);
-  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --gutter: clamp(1rem, 4vw, 4rem);
+  /* Printed inks: the light palette, fixed, for objects that are paper. */
+  --print-paper: #f4eee2;
+  --print-paper-dark: #ded3bd;
+  --print-ink: #111211;
+  --print-blue: #0e3c68;
+  --print-red: #b5311d;
+  --print-yellow: #e5ac14;
+  /* Fine paper grain over the whole page. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
   background: var(--ds-color-background);
   color: var(--ds-color-foreground);
   overflow-x: clip;
 }
 
-/* In the dark theme the page is ink and the drawings stay paper. */
-:global(.dark) .page {
-  --ink: var(--ds-color-background);
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain);
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+:global(.dark) .page::before {
+  mix-blend-mode: screen;
+  opacity: 0.05;
 }
 
 .wrap {
   width: 100%;
-  max-width: 78rem;
+  max-width: 76rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-.kicker,
-.kickerOnField {
-  font-family: var(--heading);
-  font-size: 1.25rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ds-color-primary);
-  margin-bottom: 1rem;
-}
-
-.kickerOnField {
-  color: var(--ds-color-accent);
-}
-
-.sectionTitle {
-  font-family: var(--heading);
-  font-size: clamp(2.75rem, 7vw, 5.5rem);
-  line-height: 0.95;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  max-width: 18ch;
-  text-wrap: balance;
-}
-
-.lead {
-  max-width: 40rem;
-  margin-top: 1.5rem;
-  font-size: 1.125rem;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.textLink {
+  font-weight: 600;
+  color: var(--ds-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 2px;
+}
+
+.textLink:hover {
+  color: var(--ds-color-signal);
 }
 
 .airmail {
-  height: 0.875rem;
-  background-color: var(--paper);
+  height: 0.75rem;
+  background-color: var(--print-paper);
   background-image: repeating-linear-gradient(
     -55deg,
-    var(--ds-color-signal) 0 1.25rem,
-    transparent 1.25rem 2.5rem,
-    var(--ds-color-brand) 2.5rem 3.75rem,
-    transparent 3.75rem 5rem
+    var(--print-red) 0 1.1rem,
+    transparent 1.1rem 2.2rem,
+    var(--print-blue) 2.2rem 3.3rem,
+    transparent 3.3rem 4.4rem
   );
 }
 
-/* ---------- 1. Hero ---------- */
+.kicker {
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ds-color-primary);
+}
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.sectionRuled {
+  border-top: 1px solid var(--ds-color-border);
+}
+
+.sectionTitle {
+  font-family: var(--heading);
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ds-color-primary);
+  text-wrap: balance;
+}
+
+/* ---------- Hero ---------- */
 
 .hero {
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(2.5rem, 7vw, 5.5rem);
 }
 
 .heroGrid {
   display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: clamp(2.5rem, 5vw, 4rem);
   align-items: center;
 }
 
 @media (min-width: 60rem) {
   .heroGrid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   }
 }
 
 .heroTitle {
   font-family: var(--heading);
-  font-size: clamp(4rem, 11.5vw, 9rem);
-  line-height: 0.88;
+  font-size: clamp(4.25rem, 13vw, 9.5rem);
+  line-height: 0.86;
   letter-spacing: 0.005em;
   text-transform: uppercase;
   color: var(--ds-color-primary);
-  max-width: 12ch;
+  max-width: 10ch;
   text-wrap: balance;
 }
 
@@ -104,33 +136,35 @@
   color: var(--ds-color-signal);
 }
 
-.heroDefinition {
+.heroBody {
   margin-block: 1.75rem 2rem;
-  max-width: 34rem;
-  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
-  line-height: 1.5;
+  max-width: 30rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
 }
 
 .heroVisual {
   position: relative;
 }
 
-/* The poster block behind the envelope. */
+/* A poster-blue triangle behind the envelope, as in the manifesto. */
 .heroVisual::before {
   content: '';
   position: absolute;
-  inset: 12% -100vw -8% 22%;
-  background: var(--ds-color-primary);
+  inset: 18% -40vw -14% 30%;
+  background: var(--print-blue);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  opacity: 0.92;
 }
 
 .heroVisual::after {
   content: '';
   position: absolute;
-  left: 8%;
-  bottom: -8%;
-  width: 14%;
-  height: 22%;
-  background: var(--ds-color-accent);
+  left: 6%;
+  bottom: -6%;
+  width: 4.5rem;
+  height: 1rem;
+  background: var(--print-yellow);
 }
 
 .heroVisual > * {
@@ -138,74 +172,7 @@
   z-index: 1;
 }
 
-.facts {
-  margin-top: clamp(3rem, 7vw, 5.5rem);
-  display: grid;
-  border: 2px solid var(--ds-color-foreground);
-  background: var(--ds-color-card);
-}
-
-@media (min-width: 52rem) {
-  .facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.fact {
-  padding: 1.25rem 1.5rem 1.5rem;
-  border-top: 2px solid var(--ds-color-foreground);
-}
-
-.fact:first-child {
-  border-top: 0;
-}
-
-@media (min-width: 52rem) {
-  .fact {
-    border-top: 0;
-    border-left: 2px solid var(--ds-color-foreground);
-  }
-
-  .fact:first-child {
-    border-left: 0;
-  }
-}
-
-.factTerm {
-  font-family: var(--heading);
-  font-size: 1.125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ds-color-signal);
-}
-
-.factValue {
-  margin-top: 0.5rem;
-  font-size: 1.125rem;
-  line-height: 1.4;
-  font-weight: 500;
-}
-
-/* ---------- Visual slots ---------- */
-
-.visual {
-  margin: 0;
-}
-
-.visualArt {
-  background: var(--ds-color-muted);
-  border: 2px solid var(--ds-color-foreground);
-  padding: clamp(1rem, 3vw, 2rem);
-}
-
-.visual[data-compact] .visualArt {
-  padding: 0.75rem;
-}
-
-.visual[data-on-field] .visualArt {
-  background: var(--ds-color-accent);
-  border-color: var(--ink);
-}
+/* ---------- Printed art ---------- */
 
 .art {
   display: block;
@@ -213,558 +180,410 @@
   height: auto;
 }
 
-.artPaper {
-  fill: var(--paper);
+.pPaper {
+  fill: var(--print-paper);
 }
-.artInk {
-  fill: var(--ink);
+.pPaperDark {
+  fill: var(--print-paper-dark);
 }
-.artBlue {
-  fill: var(--ds-color-brand);
+.pBlue {
+  fill: var(--print-blue);
 }
-.artRed {
+.pRed {
+  fill: var(--print-red);
+}
+.pYellow {
+  fill: var(--print-yellow);
+}
+.pInkStroke {
+  stroke: var(--print-ink);
+}
+.pPaperStroke {
+  stroke: var(--print-paper);
+}
+.pRedStroke {
+  stroke: var(--print-red);
+}
+.pInkText {
+  fill: var(--print-ink);
+  font-family: var(--ds-typography-font-family-body);
+  font-weight: 600;
+}
+.pHand {
+  fill: #1f2f4a;
+  font-family: 'Snell Roundhand', 'Segoe Script', 'Bradley Hand', 'Brush Script MT', cursive;
+  font-style: italic;
+  font-size: 30px;
+}
+.pPosterText {
+  fill: var(--print-paper);
+  font-family: var(--heading);
+  text-transform: uppercase;
+}
+.pInkPoster {
+  fill: var(--print-ink);
+  font-family: var(--heading);
+  text-transform: uppercase;
+}
+
+/* ---------- Line icons (follow the theme) ---------- */
+
+.icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.iInk {
+  stroke: var(--ds-color-foreground);
+}
+.iInkFill {
+  fill: var(--ds-color-foreground);
+}
+.iPaper {
+  fill: var(--ds-color-card);
+}
+.iBlue {
+  fill: var(--ds-color-primary);
+}
+.iRed {
   fill: var(--ds-color-signal);
 }
-.artYellow {
-  fill: var(--ds-color-highlight);
-}
-.artInkStroke {
-  stroke: var(--ink);
-}
-.artPaperStroke {
-  stroke: var(--paper);
-}
-.artBlueStroke {
-  stroke: var(--ds-color-brand);
-}
-.artRedStroke {
+.iRedStroke {
   stroke: var(--ds-color-signal);
 }
-
-.artHand {
-  font-family: var(--heading);
-  font-size: 44px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  fill: var(--ink);
+.iBlueStroke {
+  stroke: var(--ds-color-primary);
 }
-
-.artSmall {
+.iText {
+  fill: var(--ds-color-foreground);
   font-family: var(--ds-typography-font-family-body);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  fill: var(--ink);
-  opacity: 0.7;
+  font-weight: 600;
+}
+.iRedText,
+.iBlueText {
+  font-family: var(--heading);
+}
+.iRedText {
+  fill: var(--ds-color-signal);
+}
+.iBlueText {
+  fill: var(--ds-color-primary);
 }
 
-.visualBrief {
-  margin-top: 0.5rem;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--ds-color-muted-foreground);
-}
-
-.visual[data-on-field] .visualBrief {
-  color: var(--ds-color-primary-foreground);
-}
-
-.visualTag {
-  display: inline-block;
-  cursor: pointer;
-  padding: 0.125rem 0.5rem;
-  background: var(--ds-color-accent);
-  color: var(--ds-color-accent-foreground);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.visualText {
-  margin-top: 0.5rem;
-  max-width: 44rem;
-}
-
-/* ---------- Steps ---------- */
+/* ---------- Come funziona ---------- */
 
 .steps {
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
-}
-
-.stepList {
-  margin-top: clamp(2rem, 4vw, 3.5rem);
+  --icon: 5.5rem;
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
   display: grid;
-  gap: 2.5rem 1.5rem;
-  counter-reset: step;
-}
-
-@media (min-width: 40rem) {
-  .stepList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 64rem) {
-  .stepList {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+  gap: 2rem;
 }
 
 .step {
   position: relative;
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: var(--icon) minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: start;
   align-content: start;
-  padding-top: 1rem;
-  border-top: 2px dashed var(--ds-color-foreground);
 }
 
-.stepNumber {
-  font-family: var(--heading);
-  font-size: 4.5rem;
-  line-height: 0.9;
-  color: var(--ds-color-signal);
+.stepIcon {
+  grid-row: span 2;
+  width: var(--icon);
+  height: calc(var(--icon) * 0.8);
+}
+
+/* Dashed line from one icon to the next. */
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--icon) / 2);
+  top: calc(var(--icon) * 0.8 + 0.25rem);
+  bottom: -1.75rem;
+  border-left: 2px dashed var(--ds-color-muted-foreground);
+  opacity: 0.6;
 }
 
 .stepTitle {
   font-family: var(--heading);
-  font-size: 2rem;
+  font-size: 1.625rem;
   line-height: 1;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  padding-top: 0.5rem;
 }
 
-/* ---------- 2. What you receive ---------- */
-
-.receive {
-  background: var(--ds-color-primary);
-  color: var(--ds-color-primary-foreground);
-  padding-block: clamp(3.5rem, 8vw, 7rem);
+.stepNumber {
+  color: var(--ds-color-signal);
 }
 
-.receiveGrid {
-  display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-}
-
-@media (min-width: 60rem) {
-  .receiveGrid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-
-.receiveTitle {
-  font-family: var(--heading);
-  font-size: clamp(3rem, 7.5vw, 6rem);
-  line-height: 0.92;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-
-.receiveBody {
-  margin-top: 1.5rem;
-  max-width: 32rem;
-  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+.stepBody {
+  margin-top: 0.35rem;
+  color: var(--ds-color-muted-foreground);
   line-height: 1.5;
 }
 
-.items {
-  margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  display: grid;
-  gap: 0;
-  border-top: 2px solid currentColor;
-}
+@media (min-width: 56rem) {
+  .steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+    text-align: center;
+  }
 
-@media (min-width: 40rem) {
-  .items {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2rem;
+  .step {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .stepIcon {
+    grid-row: auto;
+    margin-bottom: 1rem;
+  }
+
+  .step:not(:last-child)::after {
+    left: calc(50% + var(--icon) / 2 + 0.5rem);
+    right: calc(-50% + var(--icon) / 2 - 1rem);
+    top: calc(var(--icon) * 0.4);
+    bottom: auto;
+    border-left: 0;
+    border-top: 2px dashed var(--ds-color-muted-foreground);
+  }
+
+  .stepBody {
+    max-width: 14rem;
   }
 }
 
-@media (min-width: 64rem) {
-  .items {
+/* ---------- Perché Imbustai ---------- */
+
+.why {
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem 2rem;
+  text-align: center;
+}
+
+@media (min-width: 36rem) {
+  .why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .why {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.item {
-  padding-block: 1.25rem;
-  border-bottom: 2px solid currentColor;
+.whyItem {
+  display: grid;
+  justify-items: center;
+  align-content: start;
 }
 
-.itemTitle {
+.whyIcon {
+  width: 6rem;
+  height: 4.8rem;
+  margin-bottom: 1rem;
+}
+
+.whyTitle {
   font-family: var(--heading);
-  font-size: 2.25rem;
-  line-height: 1;
-  letter-spacing: 0.02em;
+  font-size: 1.625rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ds-color-accent);
 }
 
-.itemBody {
-  margin-top: 0.5rem;
+.whyBody {
+  margin-top: 0.35rem;
+  max-width: 17rem;
+  color: var(--ds-color-muted-foreground);
   line-height: 1.5;
 }
 
-.receiveFoot {
-  margin-top: clamp(2.5rem, 6vw, 4rem);
+/* ---------- Visione: photos and posters ---------- */
+
+.visionGrid {
   display: grid;
   gap: 2rem;
-  align-items: center;
 }
 
 @media (min-width: 60rem) {
-  .receiveFoot {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .visionGrid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: 3.5rem;
+    align-items: start;
   }
 }
 
-.postcard {
-  margin: 0;
-  padding: 1.5rem 1.75rem;
-  background: var(--paper);
-  color: var(--ink);
-  border-left: 0.75rem solid var(--ds-color-signal);
-  max-width: 34rem;
+.visionText {
+  max-width: 42rem;
 }
 
-.postcardQuote {
-  font-family: var(--heading);
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-}
-
-.postcardSource {
+.visionBody {
   margin-top: 0.75rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 1.125rem;
+  line-height: 1.6;
 }
 
-.receiveActions {
+.wall {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.5vw, 1rem);
 }
 
-.giftNote {
-  font-size: 0.9375rem;
-}
-
-/* ---------- 3. Story engine ---------- */
-
-.engine {
-  padding-block: clamp(3.5rem, 8vw, 7rem);
-}
-
-.demo {
-  position: relative;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border: 2px solid var(--ds-color-foreground);
-  background: var(--ds-color-card);
-}
-
-.demoTag {
-  position: absolute;
-  top: 0;
-  left: clamp(1.25rem, 3vw, 2.5rem);
-  transform: translateY(-50%);
-  padding: 0.25rem 0.875rem;
-  background: var(--ds-color-signal);
-  color: var(--paper);
-  font-family: var(--heading);
-  font-size: 1.375rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.demoLetters {
-  display: grid;
-  gap: 1.5rem;
-}
-
-@media (min-width: 64rem) {
-  .demoLetters {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
-    align-items: stretch;
-  }
-}
-
-.sheet {
-  padding: 1.25rem 1.5rem 1.5rem;
-  background: var(--paper);
-  color: var(--ink);
-  border-top: 0.5rem solid var(--ds-color-brand);
-  min-height: 12rem;
-}
-
-.sheetReply {
-  border-top-color: var(--ds-color-signal);
-}
-
-.sheetFrom {
-  font-family: var(--heading);
-  font-size: 1.25rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.sheetText,
-.sheetEmpty {
-  margin-top: 0.75rem;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-}
-
-.sheetEmpty {
-  opacity: 0.7;
-}
-
-.choicePrompt {
-  font-family: var(--heading);
-  font-size: 1.75rem;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.choiceList {
-  margin-top: 0.75rem;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.choice {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.5rem 0.875rem;
-  border: 2px solid var(--ds-color-foreground);
-  background: transparent;
-  color: var(--ds-color-foreground);
-  font: inherit;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-}
-
-.choice:hover {
-  background: var(--ds-color-muted);
-}
-
-.choice:focus-visible {
-  outline: 3px solid var(--ds-color-ring);
-  outline-offset: 2px;
-}
-
-.choice[aria-pressed='true'] {
-  background: var(--ds-color-foreground);
-  color: var(--ds-color-background);
-}
-
-.choiceNumber {
-  font-family: var(--heading);
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--ds-color-signal);
-}
-
-.timeline {
-  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
-}
-
-.timelineSvg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.route {
-  fill: none;
-  stroke: var(--ds-color-foreground);
-  stroke-width: 2;
-  stroke-dasharray: 3 7;
-  opacity: 0.45;
-}
-
-.routeActive {
-  fill: none;
-  stroke: var(--ds-color-signal);
-  stroke-width: 6;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-.routeLabel,
-.routeLabelActive,
-.nodeLabel {
-  font-family: var(--heading);
-  font-size: 20px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  fill: var(--ds-color-muted-foreground);
-}
-
-.routeLabelActive {
-  fill: var(--ds-color-signal);
-}
-
-.nodeLabel {
-  fill: var(--ds-color-foreground);
-}
-
-.node {
-  fill: var(--ds-color-foreground);
-}
-
-.nodeAuthor {
-  fill: var(--ds-color-primary);
-}
-
-.timelineCaption {
-  margin-top: 0.75rem;
-  max-width: 44rem;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  font-weight: 500;
-}
-
-.demoNote {
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
-  color: var(--ds-color-muted-foreground);
-}
-
-.points {
-  margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  display: grid;
-  gap: 2rem;
-}
-
-@media (min-width: 56rem) {
-  .points {
+@media (min-width: 48rem) {
+  .wall {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-.point {
+.poster,
+.photo {
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--print-ink) 12%, transparent);
+}
+
+/* Real photographs: black and white with grain. */
+.photo {
+  position: relative;
+  background: #8d8a84;
+}
+
+.photo :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.12) brightness(0.96) sepia(0.08);
+}
+
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Until a photo exists: grey print with grain and its brief. */
+.photoPlaceholder {
+  background:
+    radial-gradient(ellipse at 30% 25%, #b4b0a8 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 90%, #4d4b47 0%, transparent 65%),
+    #87847d;
+}
+
+.photoCaption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
   display: grid;
-  gap: 0.5rem;
-  align-content: start;
-  padding-top: 1rem;
-  border-top: 2px solid var(--ds-color-foreground);
+  gap: 0.35rem;
+  padding: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: #f4eee2;
+  background: linear-gradient(transparent, rgb(17 18 17 / 0.72) 35%);
 }
 
-.pointNumber {
-  font-family: var(--heading);
-  font-size: 1.5rem;
-  letter-spacing: 0.1em;
-  color: var(--ds-color-primary);
-}
-
-.pointTitle {
-  font-family: var(--heading);
-  font-size: 2rem;
-  line-height: 1;
-  letter-spacing: 0.02em;
+.photoTag {
+  justify-self: start;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  padding: 0.15rem 0.4rem;
+  border: 1px dashed currentColor;
 }
 
-.closing {
-  margin-top: clamp(3rem, 7vw, 5rem);
+/* ---------- Fascia finale ---------- */
+
+.band {
+  --band: var(--print-blue);
+  background: var(--band);
+  color: var(--print-paper);
+  padding-block: clamp(3rem, 7vw, 4.5rem);
+}
+
+:global(.dark) .band {
+  --band: #10263d;
+}
+
+.bandGrid {
   display: grid;
-  gap: 1.5rem;
-  justify-items: start;
+  gap: 2rem;
+  align-items: center;
 }
 
-.closingTitle {
+@media (min-width: 56rem) {
+  .bandGrid {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.bandTitle {
   font-family: var(--heading);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  line-height: 0.95;
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  line-height: 0.92;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  max-width: 20ch;
-  text-wrap: balance;
+}
+
+.bandBody {
+  margin-top: 0.75rem;
+  max-width: 34rem;
+  font-size: 1.125rem;
+  opacity: 0.92;
+}
+
+.bandActions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bandNote {
+  font-size: 0.9375rem;
+  opacity: 0.85;
 }
 
 /* ---------- Footer ---------- */
 
 .footer {
-  background: var(--ds-color-primary);
-  color: var(--ds-color-primary-foreground);
-  padding: clamp(2.5rem, 6vw, 4rem) var(--gutter);
-  text-align: center;
+  padding-block: 2rem;
+  border-top: 1px solid var(--ds-color-border);
+}
+
+.footerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
 }
 
 .footerName {
   font-family: var(--heading);
-  font-size: clamp(3rem, 9vw, 6rem);
-  line-height: 1;
-  letter-spacing: 0.3em;
-  margin-right: -0.3em;
+  font-size: 2rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--ds-color-primary);
 }
 
 .footerTagline {
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  flex: 1;
+  color: var(--ds-color-muted-foreground);
 }
 
-/* ---------- Motion ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  .routeActive {
-    animation: draw 700ms ease-out both;
-  }
-
-  .routeActiveLate {
-    animation-delay: 650ms;
-  }
-
-  .sheetReveal {
-    animation: reveal 500ms ease-out both;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* The route diagram shrinks with the screen: keep its labels readable. */
-@media (max-width: 40rem) {
-  .routeLabel,
-  .routeLabelActive,
-  .nodeLabel {
-    font-size: 30px;
-    letter-spacing: 0.04em;
-  }
+.footerLink {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

@@ -216,109 +216,74 @@
   },
   "landing": {
     "hero": {
-      "kicker": "Posta lenta · Storie per corrispondenza",
-      "headlineLead": "Qualcuno ha iniziato a",
-      "headlineAccent": "scriverti.",
-      "definition": "Imbustai è una storia che vivi per posta. I personaggi ti scrivono lettere vere, che arrivano a casa tua. Tu rispondi con parole tue, e la storia cambia con quello che scrivi.",
+      "headlineLead": "Storie che vale la pena",
+      "headlineAccent": "aspettare.",
+      "body": "Lettere vere, che arrivano a casa tua. Rispondi con parole tue, e la storia cambia con quello che scrivi.",
       "ctaPrimary": "Partecipa al primo test",
       "ctaSecondary": "Guarda come funziona",
-      "envelopeTo": "Per te",
-      "envelopeFrom": "Da qualcuno che non conosci ancora"
-    },
-    "facts": {
-      "label": "Imbustai in breve",
-      "terms": [
-        "Che cos’è",
-        "Che cosa compri",
-        "Che esperienza è"
-      ],
-      "values": [
-        "Un racconto per corrispondenza. Non lo leggi: ci sei dentro.",
-        "Una storia completa. Le lettere arrivano a casa tua, una alla volta.",
-        "Un mistero da vivere piano: aspetti, apri, rispondi. E la trama si muove con te."
+      "letterLines": [
+        "Cara lettrice,",
+        "la tua storia",
+        "inizia qui."
       ]
     },
     "steps": {
-      "title": "Come funziona, in quattro mosse",
-      "navLabel": "I quattro passi",
+      "title": "Come funziona",
       "titles": [
-        "Scegli una storia",
-        "Ricevi una lettera vera",
+        "Scegli",
+        "Ricevi",
         "Rispondi",
-        "Scopri cosa succede dopo"
+        "Attendi",
+        "Scopri"
       ],
       "bodies": [
-        "Ogni storia ha il suo mondo, i suoi personaggi e un segreto.",
-        "Busta, francobollo, timbro. Nella tua cassetta, col tuo nome sopra.",
-        "Scrivi quello che vuoi, a chi vuoi. Nessuna risposta già pronta.",
-        "La prossima lettera tiene conto di ciò che hai scritto. E si fa aspettare."
+        "La storia che ti chiama. Ognuna ha il suo mondo e un segreto.",
+        "La prima lettera, a casa tua. Busta, francobollo, timbro.",
+        "Con parole tue, a chi vuoi. Nessuna risposta già pronta.",
+        "La prossima lettera è in viaggio. Si fa aspettare.",
+        "Cosa succede dopo: la storia tiene conto di ciò che hai scritto."
       ]
     },
-    "receive": {
-      "kicker": "Cosa ricevi",
-      "title": "Nella tua cassetta, tra le bollette, c’è una lettera per te.",
-      "body": "La apri in cucina, in piedi. Qualcuno ti chiede aiuto, e sa come ti chiami. Da quel momento ogni volta che passi davanti alla cassetta delle lettere, guardi dentro.",
-      "itemTitles": [
-        "La busta",
-        "La lettera",
-        "I dispacci",
-        "L’attesa"
+    "why": {
+      "title": "Perché Imbustai",
+      "titles": [
+        "Scritta per te",
+        "Carta che resta",
+        "Il valore dell’attesa",
+        "Quando accelera"
       ],
-      "itemBodies": [
-        "Affrancata, timbrata, indirizzata a te. Da aprire con le mani.",
-        "Carta vera e la voce di chi ti scrive. Da rileggere, da conservare.",
-        "Telegrammi e ritagli di giornale, quando la storia accelera.",
-        "La parte migliore. Non sai quando arriva la prossima."
+      "bodies": [
+        "I personaggi sanno come ti chiami e ricordano cosa gli hai scritto.",
+        "Lettere da aprire con le mani, da rileggere, da conservare.",
+        "Una lettera alla volta. La parte migliore è non sapere quando arriva.",
+        "Telegrammi e ritagli di giornale, quando la storia corre."
+      ]
+    },
+    "vision": {
+      "title": "Visione",
+      "body": "Imbustai è un racconto per corrispondenza. Un autore scrive l’inizio, i colpi di scena e i finali; tu ci entri scrivendo. Riportiamo in casa il piacere di una lettera vera, e il tempo che ci mette ad arrivare.",
+      "placeholder": "Foto segnaposto",
+      "photoNotes": [
+        "Un postino in motorino, anni Ottanta, in bianco e nero.",
+        "Una cassetta delle lettere condominiale con una busta che spunta.",
+        "Una busta posta aerea con francobolli e timbri, su un tavolo di legno."
       ],
-      "quote": "«Non pensavo di aspettare davvero la prossima lettera.»",
-      "quoteSource": "Una lettrice del primo test",
+      "signWord": "LETTERE",
+      "espressoTagline": "PIÙ VELOCE DELLA PAROLA",
+      "noticeTitle": "AVVISO",
+      "noticeSubtitle": "AI LETTORI",
+      "noticeLines": [
+        "LE LETTERE",
+        "ARRIVANO",
+        "UNA ALLA VOLTA"
+      ]
+    },
+    "band": {
+      "title": "Pronta a iniziare?",
+      "body": "La prima lettera aspetta solo il tuo indirizzo.",
       "ctaPrimary": "Partecipa al primo test",
       "ctaGift": "Regalala a Natale",
       "giftNote": "Un regalo che non finisce il 25: continua ad arrivare."
-    },
-    "engine": {
-      "kicker": "Il motore delle storie",
-      "title": "Come fa una storia a risponderti?",
-      "body": "Ogni lettera che scrivi sposta qualcosa. I personaggi ricordano cosa gli hai detto, reagiscono, a volte mentono. Prova: questa è la prima lettera di una storia.",
-      "demoLabel": "Prova tu",
-      "letterFrom": "Lettera di Elena",
-      "letterText": "Ho trovato una chiave nel cassetto di mio padre. Non apre nessuna porta di casa nostra. Lei lo conosceva meglio di me: che cosa devo fare?",
-      "choicePrompt": "Tu cosa rispondi?",
-      "choiceLabels": [
-        "«Cerca in cantina.»",
-        "«Chiedi a tua madre.»",
-        "«Rimettila dov’era.»"
-      ],
-      "replyFrom": "Elena ti risponde",
-      "replyEmpty": "Scegli una risposta e guarda che strada prende la storia.",
-      "replies": [
-        "Sono scesa stanotte. Dietro le bottiglie c’è una porta che non avevo mai visto. La chiave gira. Non ho avuto il coraggio di aprirla da sola.",
-        "Gliel’ho chiesto a cena. Ha posato la forchetta e ha detto: «Quella chiave doveva essere bruciata». Poi non ha più parlato.",
-        "L’ho rimessa a posto, come dice lei. Stamattina il cassetto era vuoto. Qualcun altro in questa casa sa della chiave."
-      ],
-      "routeLabels": [
-        "La cantina",
-        "La madre",
-        "Il cassetto"
-      ],
-      "nodeStart": "La chiave",
-      "nodeTwist": "Colpo di scena",
-      "nodeEnd": "Il finale",
-      "timelineAria": "Schema della storia: da una lettera partono tre strade diverse, che si ritrovano in un colpo di scena scritto dall’autore e proseguono verso il finale.",
-      "timelineCaption": "Tre risposte, tre strade. Ma il colpo di scena e il finale li ha scritti un autore: ci arrivi comunque, a modo tuo.",
-      "demoNote": "Qui scegli tra tre risposte. Nella storia vera scrivi quello che vuoi.",
-      "pointTitles": [
-        "Scrivi con parole tue",
-        "Ogni personaggio ha la sua testa",
-        "Un autore tiene il filo"
-      ],
-      "pointBodies": [
-        "Niente opzioni A, B, C. Fai domande, accusa, consola, cambia argomento: la storia ti segue.",
-        "Ognuno sa solo quello che ha vissuto e quello che gli hai scritto tu. Se confidi un segreto a uno, gli altri non lo sanno.",
-        "Inizio, colpi di scena e finali sono scritti da una persona. Nessuno vive la tua stessa storia, ma tutte hanno un senso."
-      ],
-      "ctaTitle": "La prima lettera aspetta solo il tuo indirizzo.",
-      "cta": "Partecipa al primo test"
     },
     "footer": {
       "tagline": "Storie che vale la pena aspettare."
