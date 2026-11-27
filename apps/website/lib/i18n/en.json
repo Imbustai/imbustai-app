@@ -220,12 +220,7 @@
       "headlineAccent": "waiting for.",
       "body": "Real letters, delivered to your door. Reply in your own words, and the story changes with what you write.",
       "ctaPrimary": "Join the first test",
-      "ctaSecondary": "See how it works",
-      "letterLines": [
-        "Dear reader,",
-        "your story",
-        "starts here."
-      ]
+      "ctaSecondary": "See how it works"
     },
     "steps": {
       "title": "How it works",

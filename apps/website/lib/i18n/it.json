@@ -220,12 +220,7 @@
       "headlineAccent": "aspettare.",
       "body": "Lettere vere, che arrivano a casa tua. Rispondi con parole tue, e la storia cambia con quello che scrivi.",
       "ctaPrimary": "Partecipa al primo test",
-      "ctaSecondary": "Guarda come funziona",
-      "letterLines": [
-        "Cara lettrice,",
-        "la tua storia",
-        "inizia qui."
-      ]
+      "ctaSecondary": "Guarda come funziona"
     },
     "steps": {
       "title": "Come funziona",

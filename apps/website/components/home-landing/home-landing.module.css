@@ -145,31 +145,130 @@
 
 .heroVisual {
   position: relative;
+  min-height: 20rem;
 }
 
-/* A poster-blue triangle behind the envelope, as in the manifesto. */
+/* A poster-blue triangle behind the postbox, as in the manifesto. */
 .heroVisual::before {
   content: '';
   position: absolute;
-  inset: 18% -40vw -14% 30%;
+  inset: 30% -40vw -12% 18%;
   background: var(--print-blue);
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
-  opacity: 0.92;
 }
 
 .heroVisual::after {
   content: '';
   position: absolute;
-  left: 6%;
+  left: 4%;
   bottom: -6%;
   width: 4.5rem;
   height: 1rem;
   background: var(--print-yellow);
 }
 
-.heroVisual > * {
+/* The real postbox, cut out: worn red, a touch faded, with a hard shadow. */
+.heroBox {
   position: relative;
   z-index: 1;
+  display: block;
+  width: min(86%, 34rem);
+  height: auto;
+  margin-left: auto;
+  filter: saturate(0.82) sepia(0.12) contrast(1.04)
+    drop-shadow(14px 18px 0 color-mix(in srgb, var(--print-ink) 28%, transparent));
+}
+
+.heroStamp {
+  position: absolute;
+  z-index: 2;
+  left: 2%;
+  top: 10%;
+  width: clamp(5rem, 12vw, 8.5rem);
+  transform: rotate(-7deg);
+  filter: drop-shadow(2px 3px 0 color-mix(in srgb, var(--print-ink) 22%, transparent));
+}
+
+.heroPostmark {
+  position: absolute;
+  z-index: 3;
+  left: -2%;
+  top: 24%;
+  width: clamp(12rem, 30vw, 20rem);
+  transform: rotate(-11deg);
+}
+
+/* ---------- Ink stamps ---------- */
+
+.stamp {
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+.stampText {
+  font-family: var(--ds-typography-font-family-body);
+  font-weight: 700;
+}
+
+.toneInk {
+  color: #24324a;
+  opacity: 0.88;
+}
+
+:global(.dark) .toneInk {
+  color: var(--ds-color-foreground);
+  opacity: 0.7;
+}
+
+.toneRed {
+  color: var(--ds-color-signal);
+  opacity: 0.8;
+}
+
+.tonePaper {
+  color: var(--print-paper);
+  opacity: 0.22;
+}
+
+.stamped {
+  position: relative;
+}
+
+.stepsPostmark {
+  position: absolute;
+  right: var(--gutter);
+  top: -2.5rem;
+  width: clamp(9rem, 18vw, 13rem);
+  transform: rotate(9deg);
+}
+
+@media (max-width: 55.99rem) {
+  .stepsPostmark {
+    top: -4.25rem;
+    right: 0;
+    width: 7rem;
+    opacity: 0.6;
+  }
+}
+
+.wallStamp {
+  position: absolute;
+  z-index: 2;
+  right: -1.25rem;
+  top: -1.75rem;
+  width: clamp(4rem, 8vw, 5.5rem);
+  transform: rotate(8deg);
+  filter: drop-shadow(2px 3px 0 color-mix(in srgb, var(--print-ink) 22%, transparent));
+}
+
+.wallPostmark {
+  position: absolute;
+  z-index: 3;
+  right: 1.5rem;
+  top: -2.5rem;
+  width: clamp(6rem, 11vw, 8rem);
+  transform: rotate(-14deg);
 }
 
 /* ---------- Printed art ---------- */
@@ -182,9 +281,6 @@
 
 .pPaper {
   fill: var(--print-paper);
-}
-.pPaperDark {
-  fill: var(--print-paper-dark);
 }
 .pBlue {
   fill: var(--print-blue);
@@ -200,20 +296,6 @@
 }
 .pPaperStroke {
   stroke: var(--print-paper);
-}
-.pRedStroke {
-  stroke: var(--print-red);
-}
-.pInkText {
-  fill: var(--print-ink);
-  font-family: var(--ds-typography-font-family-body);
-  font-weight: 600;
-}
-.pHand {
-  fill: #1f2f4a;
-  font-family: 'Snell Roundhand', 'Segoe Script', 'Bradley Hand', 'Brush Script MT', cursive;
-  font-style: italic;
-  font-size: 30px;
 }
 .pPosterText {
   fill: var(--print-paper);
@@ -432,6 +514,7 @@
 }
 
 .wall {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.5rem, 1.5vw, 1rem);
@@ -509,6 +592,8 @@
 
 .band {
   --band: var(--print-blue);
+  position: relative;
+  overflow: hidden;
   background: var(--band);
   color: var(--print-paper);
   padding-block: clamp(3rem, 7vw, 4.5rem);
@@ -518,7 +603,16 @@
   --band: #10263d;
 }
 
+.bandPostmark {
+  position: absolute;
+  right: -3rem;
+  top: 50%;
+  width: clamp(18rem, 40vw, 30rem);
+  transform: translateY(-50%) rotate(-8deg);
+}
+
 .bandGrid {
+  position: relative;
   display: grid;
   gap: 2rem;
   align-items: center;

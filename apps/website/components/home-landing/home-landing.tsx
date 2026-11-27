@@ -1,11 +1,13 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from '@imbustai/i18n';
 import { Button } from '@imbustai/ds';
 import { christmasUrl, signupUrl } from '@/lib/site';
-import { EspressoPoster, HeroEnvelopeArt, NoticePoster, SignPoster } from './postal-art';
+import { InkPostmark, PostageStamp } from './ink-stamps';
+import { EspressoPoster, NoticePoster, SignPoster } from './postal-art';
 import {
   AirmailIcon,
   ArrowIcon,
@@ -62,7 +64,17 @@ export function HomeLanding() {
             </div>
           </div>
           <div className={styles.heroVisual}>
-            <HeroEnvelopeArt lines={tArray('landing.hero.letterLines')} />
+            <Image
+              src="/landing/cassetta.webp"
+              alt=""
+              width={900}
+              height={1200}
+              priority
+              sizes="(min-width: 60rem) 32rem, 80vw"
+              className={styles.heroBox}
+            />
+            <PostageStamp className={styles.heroStamp} />
+            <InkPostmark className={styles.heroPostmark} seed={4} />
           </div>
         </div>
       </section>
@@ -70,7 +82,8 @@ export function HomeLanding() {
       <div className={styles.airmail} aria-hidden />
 
       <section id="how-it-works" className={styles.section} aria-labelledby="steps-title">
-        <div className={styles.wrap}>
+        <div className={`${styles.wrap} ${styles.stamped}`}>
+          <InkPostmark tone="red" date="27 · 11 · 26" seed={9} className={styles.stepsPostmark} />
           <h2 id="steps-title" className={styles.sectionTitle}>
             {t('landing.steps.title')}
           </h2>
@@ -114,6 +127,8 @@ export function HomeLanding() {
             <p className={styles.visionBody}>{t('landing.vision.body')}</p>
           </div>
           <div className={styles.wall}>
+            <PostageStamp value="L. 1200" className={styles.wallStamp} />
+            <InkPostmark waves={false} seed={13} className={styles.wallPostmark} />
             <PhotoSlot note={photoNotes[0] ?? ''} label={t('landing.vision.placeholder')} />
             <div className={styles.poster}>
               <SignPoster word={t('landing.vision.signWord')} />
@@ -135,6 +150,7 @@ export function HomeLanding() {
       </section>
 
       <section className={styles.band} aria-labelledby="band-title">
+        <InkPostmark tone="paper" seed={21} className={styles.bandPostmark} />
         <div className={`${styles.wrap} ${styles.bandGrid}`}>
           <div>
             <h2 id="band-title" className={styles.bandTitle}>
