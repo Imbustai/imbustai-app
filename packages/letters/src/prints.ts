@@ -48,9 +48,17 @@ export function handsByCharacter(hands: Record<string, HandSpec>): Map<string, s
   return out;
 }
 
+/** The Stories and Character slugs that have a Hand: what the print worker watches. */
+export function handed(hands: Record<string, HandSpec>): { stories: string[]; characters: string[] } {
+  const who = [...handsByCharacter(hands).keys()].map((k) => k.split('/'));
+  return { stories: [...new Set(who.map(([s]) => s))], characters: [...new Set(who.map(([, c]) => c))] };
+}
+
 /**
  * Changes when the Letter, the Hand (writer, retakes, style, colours) or the
- * code that writes and lays out a page changes: then the print is redone.
+ * code that writes, reads and lays out a page changes: then the print is
+ * redone. Retakes picked by reading (hand_retakes) are left out on purpose: a
+ * word fixed for a later Letter does not reprint the ones already sent.
  */
 export function fingerprint(content: string, hand: HandSpec, renderer: string[]): string {
   const h = createHash('sha1');

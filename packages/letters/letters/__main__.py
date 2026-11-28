@@ -1,6 +1,8 @@
 """python -m letters: write Letters by hand, set cards, audition hands.
 
-  letter <file.md> --hand voss --out out/x.pdf [--svg]   a handwritten Letter (and its sheets as SVG)
+  letter <file.md> --hand voss --out out/x.pdf [--svg] [--pick [--learned retakes.json]]
+                                                   a handwritten Letter (and its sheets as SVG),
+                                                   illegible words retaken first with --pick
   card <file.md> --out out/x.pdf                   a printed card (A5)
   audition --out out/hands.html [--n 36] [--seed 1] [--text ...]
   proof <file.md> --hand voss --out out/proof.html  every word under the text it should say
@@ -27,20 +29,34 @@ HANDS = os.path.join(ROOT, "hands.json")
 COLLANA = "Romanzi Epistolari Imbustai"
 
 
-def load_hand(name: str) -> tuple[Hand, Style, dict]:
+def load_hand(name: str, learned: list[dict] | None = None) -> tuple[Hand, Style, dict]:
+    """A Hand from hands.json, with retakes picked earlier (`learned`, as kept in
+    hand_retakes) under the ones a person chose."""
     spec = json.load(open(HANDS))[name]
-    hand = Hand(spec["writer"], spec.get("temperature", 0.0), spec.get("top_k"), spec.get("seed", 0), spec.get("retakes", {}))
+    hand = Hand(spec["writer"], spec.get("temperature", 0.0), spec.get("top_k"), spec.get("seed", 0))
+    picked = {r["word"]: r["retake"] for r in learned or [] if r.get("basis") == hand.basis}
+    hand.retakes = {**picked, **spec.get("retakes", {})}
     style = Style(**{k: tuple(v) if k == "margin" else v for k, v in spec.get("style", {}).items()})
     return hand, style, spec
 
 
-def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None, svg: bool = False) -> dict:
+def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None, svg: bool = False,
+               pick: bool = False, learned: list[dict] | None = None) -> dict:
     """A Letter in a Character's hand: a PDF on coloured paper, and with `svg`
     one SVG per sheet next to it (out-foglio-1.svg, …), ink only, no paper,
-    each line its own group: for a vector editor, and printing on real paper."""
-    hand, style, spec = load_hand(hand_name)
+    each line its own group: for a vector editor, and printing on real paper.
+
+    With `pick`, every word is read back first and the illegible ones are
+    retaken (pick.py); the retakes it picked are returned, to keep."""
+    hand, style, spec = load_hand(hand_name, learned)
     if paper:
         style.paper = paper
+    picked, report = {}, None
+    if pick:
+        from .pick import pick as pick_retakes
+        from .read import Reader
+        picked, report = pick_retakes(markdown, hand, Reader())
+        hand.retakes = {**hand.retakes, **{w: p.retake for w, p in picked.items()}}
     sheets = []
     for n, lines in enumerate(set_letter(blocks(markdown), hand, style)):
         if n:  # a person numbers the sheets after the first
@@ -59,7 +75,12 @@ def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None
             with open(svgs[-1], "w") as f:
                 f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                         + page_svg(lines, style, n, ink=spec.get("vector_ink"), opacity=1, layers=True) + "\n")
-    return {"pdf": out, "svgs": svgs, "sheets": len(sheets), "paper": style.paper}
+    done = {"pdf": out, "svgs": svgs, "sheets": len(sheets), "paper": style.paper}
+    if pick:
+        done["picked"] = [{"word": w, "retake": p.retake, "basis": hand.basis, "reading": p.reading.read,
+                           "score": round(p.reading.score, 3)} for w, p in picked.items()]
+        done["reading"] = report
+    return done
 
 
 def audition(out: str, n: int, seed: int, text: str) -> None:
@@ -136,6 +157,8 @@ def main() -> None:
     l.add_argument("--out", required=True)
     l.add_argument("--svg", action="store_true", help="also one SVG per sheet, ink only, no paper")
     l.add_argument("--json", action="store_true", help="print what was written as JSON")
+    l.add_argument("--pick", action="store_true", help="read every word back first, and retake the illegible ones")
+    l.add_argument("--learned", help="retakes picked for this Hand before: a JSON list of hand_retakes rows")
     c = sub.add_parser("card")
     c.add_argument("source")
     c.add_argument("--story", default="")
@@ -157,7 +180,8 @@ def main() -> None:
     r.add_argument("--out", required=True)
     args = p.parse_args()
     if args.cmd == "letter":
-        done = letter_pdf(open(args.source).read(), args.hand, args.out, args.paper, args.svg)
+        learned = json.load(open(args.learned)) if args.learned else None
+        done = letter_pdf(open(args.source).read(), args.hand, args.out, args.paper, args.svg, args.pick, learned)
         print(json.dumps(done) if args.json else f"{done['sheets']} sheets {done['paper']} -> {' '.join([done['pdf'], *done['svgs']])}")
     elif args.cmd == "card":
         print_pdf(card_html(open(args.source).read(), args.story, COLLANA, PAPER[args.paper]), args.out)

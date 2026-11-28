@@ -82,6 +82,11 @@ class Hand:
 
     _pen = None
 
+    @property
+    def basis(self) -> str:
+        """What a retake's seed means: under another writer or Hand version it writes another word."""
+        return f"{self.writer}:v{VERSION}"
+
     @classmethod
     def pen(cls):
         if cls._pen is None:

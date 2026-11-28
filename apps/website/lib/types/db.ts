@@ -377,6 +377,22 @@ export interface LetterPrintRow {
   updated_at: string;
 }
 
+/**
+ * A word a Hand writes illegibly and the variant that reads, picked by the
+ * letters print worker (see 20261128150000_hand_retakes.sql). Service role only.
+ */
+export interface HandRetakeRow {
+  hand: string;
+  word: string;
+  /** A seed, or a split such as "determi|nato". */
+  retake: number | string;
+  /** The PenGPT writer and Hand version the seed belongs to. */
+  basis: string;
+  reading: string;
+  score: number;
+  created_at: string;
+}
+
 /** A Run: the QA Game an AI player plays under a cost cap (see 20261110120000_runs.sql). */
 export interface RunRow {
   game_id: string;

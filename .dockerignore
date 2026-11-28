@@ -10,3 +10,6 @@ coverage
 **/.env
 **/.env.local
 .claude
+**/.venv
+packages/letters/.cache
+packages/letters/prints/games

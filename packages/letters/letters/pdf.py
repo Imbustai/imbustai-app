@@ -28,7 +28,9 @@ def print_pdf(html: str, out: str, keep_html: bool = True) -> str:
     src = os.path.splitext(out)[0] + ".html" if keep_html else tempfile.mktemp(suffix=".html")
     with open(src, "w") as f:
         f.write(html)
-    subprocess.run([chrome(), "--headless", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
+    # In a container Chrome runs as root, where its sandbox cannot start.
+    sandbox = ["--no-sandbox"] if os.environ.get("CHROME_NO_SANDBOX") else []
+    subprocess.run([chrome(), "--headless", "--disable-gpu", *sandbox, "--no-pdf-header-footer", "--allow-file-access-from-files",
                     f"--print-to-pdf={os.path.abspath(out)}", "file://" + os.path.abspath(src)],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if not keep_html:

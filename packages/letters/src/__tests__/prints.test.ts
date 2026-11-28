@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fingerprint, handsByCharacter, printJobs, storagePaths, type LetterRow } from '../prints';
+import { fingerprint, handed, handsByCharacter, printJobs, storagePaths, type LetterRow } from '../prints';
 
 const hands = {
   voss: { characters: ['voss-roma-1987/voss'], writer: 'x4xl0', retakes: { mani: 6 } },
@@ -13,6 +13,13 @@ function letter(n: number, over: Partial<LetterRow> = {}): LetterRow {
 describe('handsByCharacter', () => {
   it('maps story/character to the Hand', () => {
     expect(handsByCharacter(hands).get('voss-roma-1987/voss')).toBe('voss');
+  });
+
+  it('lists the Stories and Characters the worker watches', () => {
+    expect(handed({ ...hands, adelaide: { characters: ['voss-roma-1987/adelaide', 'altra/voss'] } })).toEqual({
+      stories: ['voss-roma-1987', 'altra'],
+      characters: ['voss', 'adelaide'],
+    });
   });
 
   it('refuses a Character in two Hands', () => {
