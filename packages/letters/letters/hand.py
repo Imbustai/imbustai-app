@@ -93,11 +93,17 @@ class Hand:
         key = hashlib.sha1(json.dumps([VERSION, self.writer, temperature, top_k, seed, units]).encode()).hexdigest()
         path = os.path.join(STROKES, key + ".npz")
         if os.path.exists(path):
-            z = np.load(path)
-            return [z[f"w{i}"] for i in range(len(units))]
+            try:
+                z = np.load(path)
+                return [z[f"w{i}"] for i in range(len(units))]
+            except (EOFError, OSError, ValueError, KeyError):
+                pass  # a file cut short: write it again
         out = self.pen().write(" ".join(u or "." for u in units), self.writer, temperature, top_k, seed)
         os.makedirs(STROKES, exist_ok=True)
-        np.savez_compressed(path, **{f"w{i}": p for i, p in enumerate(out)})
+        # Written aside and moved into place, so a parallel run never reads half a file.
+        tmp = f"{path}.{os.getpid()}.tmp.npz"
+        np.savez_compressed(tmp, **{f"w{i}": p for i, p in enumerate(out)})
+        os.replace(tmp, path)
         return out
 
     def write(self, text: str) -> list[np.ndarray]:

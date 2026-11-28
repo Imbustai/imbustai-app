@@ -1,8 +1,13 @@
 # @imbustai/letters
 
-Prints a Story's paper: the Letters a Character writes, **by hand**, and the cards the publisher puts in the envelope, **typeset**. Everything comes out as a vector PDF at its real paper size.
+Prints a Story's paper: the Letters a Character writes, **by hand**, and the cards the publisher puts in the envelope, **typeset**. Everything comes out as vectors at the real paper size.
 
-The text is never written here. It is read from the Engine's seed (`packages/engine-<name>/seed/text/…`), in Letter Markdown, so the PDF and the game say the same words.
+The text is never written here. It comes from the Engine's seed (`packages/engine-<name>/seed/text/…`) or, for a Game, from its approved Letters in the database, in Letter Markdown, so the paper and the game say the same words.
+
+A Letter comes out in two copies:
+
+- **PDF on paper**: cream sheet with a faint grain, blue-black ink (the Hand's `paper` and `style.ink`). The Player and the admin download it from the Game.
+- **SVG, ink only**: one file per sheet, no paper behind it, each line its own group (`riga-1`, …), ink `vector_ink`. For the admin: open it in Affinity, adjust stroke and colour, print on real paper.
 
 ## Setup
 
@@ -13,10 +18,23 @@ pnpm --filter @imbustai/letters run voss    # prints/voss/00-introduzione.pdf (A
 
 Needs Python 3.9+ and Google Chrome (or `CHROME=/path/to/chromium`), which prints the PDFs.
 
+## A Game's Letters
+
+```bash
+pnpm --filter @imbustai/letters prints --game <id> --letters 22,29 --proof   # proof sheets first: pick retakes
+pnpm --filter @imbustai/letters prints --game <id> --letters 22,29           # print and upload
+```
+
+`prints` reads the Game's Letters, writes every Letter from a Character with a Hand (`characters` in `hands.json`, as `<story slug>/<character slug>`), uploads the PDF and the SVGs to the private `letter-prints` bucket and records them in `letter_prints`. The Player then sees «Scarica il PDF» on that Letter in the mailbox, once it has arrived; the admin sees `PDF` and `SVG foglio N` on the Game page. Dispatches and the Player's own Letters are never printed.
+
+A Letter already printed with the same text, Hand and code is skipped; change a retake and the next run prints it again. Without `--letters` it prints every printable Letter of the Game. `--dry` writes the files under `prints/games/` (git-ignored: Game Letters stay out of this public repo) and uploads nothing; `--force` prints again regardless. It reads the database credentials from `apps/website/.env`.
+
+Printing is a local step, not part of the Turn: the first pass of a long Letter takes minutes, and a cursive Hand needs its words checked before a Player gets the sheet.
+
 ## Commands
 
 ```bash
-.venv/bin/python -m letters letter <file.md> --hand voss --out prints/x.pdf [--paper A4|A5]
+.venv/bin/python -m letters letter <file.md> --hand voss --out prints/x.pdf [--paper A4|A5] [--svg]
 .venv/bin/python -m letters card <file.md> --story "L'ombra di Voss" --out prints/x.pdf [--paper A5]
 .venv/bin/python -m letters audition --out hands.html --n 36 --seed 1     # many hands, one phrase, to choose from
 .venv/bin/python -m letters proof <file.md> --hand voss --out proof.html   # every word under the text it should say
@@ -26,7 +44,7 @@ Needs Python 3.9+ and Google Chrome (or `CHROME=/path/to/chromium`), which print
 ## How a Letter is written
 
 - **The pen** is [PenGPT](https://github.com/greydanus/pengpt) (Sam Greydanus, Apache-2.0): a 6M-parameter transformer that writes text as pen strokes in any of 1,192 hands. `vendor/pengpt/pen.py` is its numpy-only inference file, copied unchanged (see `vendor/pengpt/NOTICE`).
-- **A Hand** (`hands.json`) is one PenGPT writer plus how that person sets a page: size, line spacing, margins, ink, paper colour. Writers have opaque ids; pick one with `audition`, and say in `about` why it suits the Character.
+- **A Hand** (`hands.json`) is one PenGPT writer plus how that person sets a page: size, line spacing, margins, ink, paper colour. Each Character who writes by hand has one (`characters`). Writers have opaque ids; pick one with `audition`, and say in `about` why it suits the Character.
 - **What the model cannot write, we draw** (`letters/hand.py`). PenGPT learned English: it writes «città» as nonsense, «l'ho» as «lHo», and often drops the full stop at the end of a word. So the model writes the bare word («citta») and the accent is drawn over the letter, as a person adds it after the word (on an *ì* the dot goes first); elisions are written as two words joined by an apostrophe; full stops, commas, colons and semicolons at the end of a word, and « », are drawn after the ink.
 - **Retakes.** Greedy writing is deterministic, so a word the model gets wrong is wrong every time, and a cursive hand gets many wrong (it loses count of minims: «trasferimmmmento»). The way through:
   1. `proof` lays out every word of the Letter, as written, under the word it should be. Reading ink against its label is quick; reading a cursive page is not.
@@ -34,7 +52,8 @@ Needs Python 3.9+ and Google Chrome (or `CHROME=/path/to/chromium`), which print
   3. Put it in the hand's `retakes` in `hands.json`: `"word,": 6`. The key is the word exactly as in the text, punctuation included, and it applies wherever that word occurs.
   4. A long word no seed gets right can be written in pieces and joined, as a hand that lifts the pen: `"soprannumero.": "sopran|numero."`.
   
-  The first Voss Letter in `x4xl0` needed about 150 retakes; with the strokes cached, each new pass takes seconds.
+  Retakes belong to the Hand, not to one Letter, so each Letter needs fewer: the first Voss Letter in `x4xl0` needed about 150, two later ones about 250 more (`voss` now has about 390). With the strokes cached, each new pass takes seconds.
+- **A signature never sits alone on a sheet**: a one-line signature that does not fit goes into the bottom margin, as a person squeezes it in.
 - **The page** (`letters/page.py`): place and date on the right, salutation, indented paragraphs, signature, P.S.; baselines that drift a little, lines that tilt, sheets numbered «- 2 -» from the second. *Emphasis* is underlined.
 - The model's raw strokes are cached in `.cache/strokes/` by hand and text: the first run of a long Letter takes a few minutes, every run after it (new retakes, layout, marks) about two seconds, and a Letter comes out the same every time.
 
@@ -42,4 +61,4 @@ Needs Python 3.9+ and Google Chrome (or `CHROME=/path/to/chromium`), which print
 
 | Name | Character | Writer | Why |
 |------|-----------|--------|-----|
-| `voss` | Florian Voss | `x4xl0` | A small, even, slanted cursive, joined and careful: a South Tyrolean schooled in two languages, taught to write properly, who still takes the time. |
+| `voss` | Florian Voss (`voss-roma-1987/voss`) | `x4xl0` | A small, even, slanted cursive, joined and careful: a South Tyrolean schooled in two languages, taught to write properly, who still takes the time. |

@@ -72,12 +72,13 @@ def set_letter(blocks: list[Block], hand: Hand, style: Style) -> list[list[Line]
     first_y = top + style.line * 0.6
     y = first_y
 
-    def advance(lines_down: float):
+    def advance(lines_down: float, spill: float = 0.0):
+        """Down to the next line; `spill` is how many mm of the bottom margin it may use."""
         nonlocal y
         if not pages[-1]:
             return
         y += lines_down * style.line
-        if y > H - bottom:
+        if y > H - bottom + spill:
             pages.append([])
             y = first_y
 
@@ -102,8 +103,11 @@ def set_letter(blocks: list[Block], hand: Hand, style: Style) -> list[list[Line]
             cur_w += add
         if cur:
             lines.append((cur, style.indent if (first and b.indent) else 0.0))
+        # A one-line signature that does not fit goes into the bottom margin,
+        # as a person squeezes it in, rather than alone on a new sheet.
+        spill = max(bottom - 6.0, 0.0) if b.align == "signature" and len(lines) == 1 else 0.0
         for n, (idx, start) in enumerate(lines):
-            advance(1 + (b.gap_before if n == 0 else 0))
+            advance(1 + (b.gap_before if n == 0 else 0), spill)
             line_w = sum(widths[i] for i in idx) + style.space * k * (len(idx) - 1)
             if b.align == "right":
                 x = W - right - line_w - rng.uniform(0, 3)
@@ -138,11 +142,18 @@ def ink_path(points: np.ndarray, transform) -> list[str]:
     return out
 
 
-def page_svg(lines: list[Line], style: Style, number: int | None = None) -> str:
+def page_svg(lines: list[Line], style: Style, number: int | None = None, ink: str | None = None,
+             opacity: float = 0.93, layers: bool = False) -> str:
+    """One sheet of ink as SVG, in mm, with no paper behind it.
+
+    `layers` puts each line in its own named group, so a vector editor shows
+    the sheet line by line («riga 1», «riga 2», …).
+    """
     W, H = PAPER[style.paper]
     rng = np.random.default_rng(style.seed + 101 * (number or 0))
-    paths = []
+    groups = []
     for ln in lines:
+        paths = []
         angle = math.radians(rng.normal(0, style.tilt / 2))
         span = max((w[:, 0].max() for w in ln.words if len(w)), default=1.0)
         phase, amp = rng.uniform(0, 2 * np.pi), rng.uniform(0, style.drift)
@@ -160,9 +171,13 @@ def page_svg(lines: list[Line], style: Style, number: int | None = None) -> str:
             xs = np.linspace(a - 0.5, b + 0.5, 8)
             ys = np.full_like(xs, style.x_height * 0.55) + np.linspace(0, rng.uniform(-0.4, 0.4), 8)
             paths.append("M" + " L".join(f"{u:.2f} {v:.2f}" for u, v in transform(np.stack([xs, ys], 1))))
-    body = "".join(f'<path d="{d}"/>' for d in paths)
+        groups.append("".join(f'<path d="{d}"/>' for d in paths))
+    if layers:
+        body = "\n".join(f'<g id="riga-{i + 1}">{g}</g>' for i, g in enumerate(groups))
+    else:
+        body = "".join(groups)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">'
-        f'<g fill="none" stroke="{style.ink}" stroke-width="{style.width}" stroke-linecap="round" '
-        f'stroke-linejoin="round" opacity="0.93">{body}</g></svg>'
+        f'<g id="inchiostro" fill="none" stroke="{ink or style.ink}" stroke-width="{style.width}" stroke-linecap="round" '
+        f'stroke-linejoin="round" opacity="{opacity:g}">{body}</g></svg>'
     )

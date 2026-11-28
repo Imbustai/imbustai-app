@@ -100,7 +100,10 @@
     "completed": "Completata",
     "inProgress": "In corso",
     "gameDetail": "Partita",
-    "letters": "Lettere"
+    "letters": "Lettere",
+    "printPdf": "PDF",
+    "printSvgSheet": "SVG foglio {n}",
+    "printsHint": "Lettere scritte a mano: pnpm --filter @imbustai/letters prints --game {id}"
   },
   "admin": {
     "shellBrand": "Imbustai",
@@ -493,6 +496,7 @@
     "hideEarlier": "Nascondi le lettere precedenti",
     "noReplyYet": "Nessuna risposta, per ora",
     "noLettersYet": "Nessuna lettera",
-    "writeToOthers": "Scrivi a qualcun altro"
+    "writeToOthers": "Scrivi a qualcun altro",
+    "downloadPdf": "Scarica il PDF"
   }
 }

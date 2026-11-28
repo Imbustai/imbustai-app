@@ -12,6 +12,7 @@ import {
 } from '@/lib/mailbox';
 import type { GameStatus, InteractionRow } from '@/lib/types/db';
 import { Badge, Button, LetterContent, RichTextEditor, Typography, Stack, Inline, Box } from '@imbustai/ds';
+import { printHref } from '@/lib/letter-prints';
 import { EnclosurePaper, LetterPaper, PlayerSheet, RulesProse } from './papers';
 import styles from './play-client.module.css';
 
@@ -71,12 +72,15 @@ function LetterBlock({
   sender,
   dateLocale,
   highlighted,
+  downloadHref,
   t,
 }: {
   letter: MailLetter;
   sender: MailSender;
   dateLocale: string;
   highlighted: boolean;
+  /** The Letter written by hand, as a PDF; only when it has been printed. */
+  downloadHref?: string;
   t: Translate;
 }) {
   const [tab, setTab] = useState('letter');
@@ -95,10 +99,17 @@ function LetterBlock({
           {letter.mine ? `${t('play.you')} → ${sender.name}` : sender.name}
           {letter.kind === 'epilogue' ? ` · ${t('play.epilogue')}` : ''}
         </Typography>
-        <Typography variant="caption" tone="muted">
-          {turnLabel(letter.turn, t)}
-          {letter.storyDate ? ` · ${formatStoryDate(letter.storyDate, dateLocale)}` : ''}
-        </Typography>
+        <Inline gap="3">
+          <Typography variant="caption" tone="muted">
+            {turnLabel(letter.turn, t)}
+            {letter.storyDate ? ` · ${formatStoryDate(letter.storyDate, dateLocale)}` : ''}
+          </Typography>
+          {downloadHref ? (
+            <Button size="sm" variant="link" asChild>
+              <a href={downloadHref}>{t('play.downloadPdf')}</a>
+            </Button>
+          ) : null}
+        </Inline>
       </Inline>
       {letter.enclosures.length > 0 ? (
         <Box marginTop="3">
@@ -151,6 +162,7 @@ export function PlayClient({
   initialTurnNumbers,
   allCharacters,
   rulesCard,
+  printed = [],
 }: {
   gameId: string;
   gameStatus: GameStatus;
@@ -166,11 +178,17 @@ export function PlayClient({
   allCharacters: MailCorrespondent[];
   /** Markdown, outside the fiction; null when the Story has none. */
   rulesCard: string | null;
+  /** Letters written by hand that the Player can download as a PDF. */
+  printed?: string[];
 }) {
   const { t, locale } = useTranslation();
   const storyTitle = locale === 'it' ? storyTitleIt : storyTitleEn;
 
   const [letters, setLetters] = useState<InteractionRow[]>(initialLetters);
+  const hrefFor = useMemo(() => {
+    const ids = new Set(printed);
+    return (letter: MailLetter) => (ids.has(letter.id) ? printHref(gameId, letter.id) : undefined);
+  }, [printed, gameId]);
   const [contacts, setContacts] = useState<PlayContact[]>(initialContacts);
   const [turnNumbers, setTurnNumbers] = useState(initialTurnNumbers);
   const [storyDate, setStoryDate] = useState(initialStoryDate);
@@ -581,6 +599,7 @@ export function PlayClient({
                     sender={sender}
                     dateLocale={dateLocale}
                     highlighted={l.id === highlightId}
+                    downloadHref={hrefFor(l)}
                     t={t}
                   />
                 ))
@@ -592,6 +611,7 @@ export function PlayClient({
                 sender={sender}
                 dateLocale={dateLocale}
                 highlighted={thread.current.id === highlightId}
+                downloadHref={hrefFor(thread.current)}
                 t={t}
               />
             ) : (
@@ -609,6 +629,7 @@ export function PlayClient({
                 sender={sender}
                 dateLocale={dateLocale}
                 highlighted={l.id === highlightId}
+                downloadHref={hrefFor(l)}
                 t={t}
               />
             ))}

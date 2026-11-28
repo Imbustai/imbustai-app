@@ -2,8 +2,9 @@
 
 import { useTranslation } from '@imbustai/i18n';
 import Link from 'next/link';
+import { printHref } from '@/lib/letter-prints';
 import { storyTitle } from '@/lib/story-i18n';
-import type { GameRow, InteractionRow, StoryRow } from '@/lib/types/db';
+import type { GameRow, InteractionRow, LetterPrintRow, StoryRow } from '@/lib/types/db';
 import {
   Badge,
   Button,
@@ -26,21 +27,45 @@ function formatDate(dateStr: string | null) {
   return new Date(dateStr).toLocaleString();
 }
 
+/** A Letter written by hand: the PDF on paper, and each sheet as SVG, ink only. */
+function PrintLinks({ gameId, letterId, sheets }: { gameId: string; letterId: string; sheets: number }) {
+  const { t } = useTranslation();
+  if (!sheets) return null;
+  return (
+    <>
+      <Button size="sm" variant="outline" asChild>
+        <a href={printHref(gameId, letterId)}>{t('games.printPdf')}</a>
+      </Button>
+      {Array.from({ length: sheets }, (_, n) => (
+        <Button key={n} size="sm" variant="ghost" asChild>
+          <a href={printHref(gameId, letterId, 'svg', n + 1)}>
+            {t('games.printSvgSheet').replace('{n}', String(n + 1))}
+          </a>
+        </Button>
+      ))}
+    </>
+  );
+}
+
 export function AdminGameDetailClient({
   gameId,
   game,
   interactions,
   story,
   userEmail,
+  prints = [],
 }: {
   gameId: string;
   game: GameRow;
   interactions: InteractionRow[];
   story?: StoryRow;
   userEmail: string;
+  /** Letters written by hand (@imbustai/letters). */
+  prints?: LetterPrintRow[];
 }) {
   const { t, locale } = useTranslation();
   const list = interactions;
+  const printOf = new Map(prints.map((p) => [p.interaction_id, p]));
   const userCount = list.filter((i) => i.role === 'user').length;
   const aiCount = list.filter((i) => i.role === 'ai').length;
 
@@ -115,6 +140,9 @@ export function AdminGameDetailClient({
 
       <Box as="section" marginTop="6">
         <Typography variant="h3">{t('games.letters')}</Typography>
+        <Typography variant="caption" tone="muted" as="p">
+          <span className={styles.monoSmall}>{t('games.printsHint').replace('{id}', gameId)}</span>
+        </Typography>
         <Stack gap="4" as="ol">
           {[...list].reverse().map((i) => (
             <li key={i.id} className={styles.interactionCard}>
@@ -128,6 +156,7 @@ export function AdminGameDetailClient({
                 <Typography variant="caption" tone="muted" as="span">
                   #{i.letter_number} · {formatDate(i.created_at)}
                 </Typography>
+                <PrintLinks gameId={gameId} letterId={i.id} sheets={printOf.get(i.id)?.sheets ?? 0} />
               </Inline>
               <Box marginTop="2">
                 <LetterContent markdown={i.content} className={styles.letterContent} />

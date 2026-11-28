@@ -1,6 +1,6 @@
 """python -m letters: write Letters by hand, set cards, audition hands.
 
-  letter <file.md> --hand voss --out out/x.pdf     a handwritten Letter
+  letter <file.md> --hand voss --out out/x.pdf [--svg]   a handwritten Letter (and its sheets as SVG)
   card <file.md> --out out/x.pdf                   a printed card (A5)
   audition --out out/hands.html [--n 36] [--seed 1] [--text ...]
   proof <file.md> --hand voss --out out/proof.html  every word under the text it should say
@@ -34,22 +34,32 @@ def load_hand(name: str) -> tuple[Hand, Style, dict]:
     return hand, style, spec
 
 
-def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None) -> list[str]:
+def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None, svg: bool = False) -> dict:
+    """A Letter in a Character's hand: a PDF on coloured paper, and with `svg`
+    one SVG per sheet next to it (out-foglio-1.svg, …), ink only, no paper,
+    each line its own group: for a vector editor, and printing on real paper."""
     hand, style, spec = load_hand(hand_name)
     if paper:
         style.paper = paper
-    pages = set_letter(blocks(markdown), hand, style)
     sheets = []
-    for n, lines in enumerate(pages):
+    for n, lines in enumerate(set_letter(blocks(markdown), hand, style)):
         if n:  # a person numbers the sheets after the first
             num = set_letter([Block(str(n + 1), align="right", dashes=True)], hand, Style(**{**style.__dict__, "margin": (9.0, style.margin[1] + 2, 0.0, 0.0)}))[0]
             lines = num + lines
-        sheets.append(f'<section class="sheet">{page_svg(lines, style, n)}</section>')
+        sheets.append(lines)
     title = html.escape(os.path.splitext(os.path.basename(out))[0])
+    body = "".join(f'<section class="sheet">{page_svg(lines, style, n)}</section>' for n, lines in enumerate(sheets))
     doc = (f'<!doctype html><html lang="it"><head><meta charset="utf-8"><title>{title}</title>'
-           f'<style>{paper_css(PAPER[style.paper], spec.get("paper", "#f6f1e4"))}</style></head><body>{"".join(sheets)}</body></html>')
+           f'<style>{paper_css(PAPER[style.paper], spec.get("paper", "#f6f1e4"))}</style></head><body>{body}</body></html>')
     print_pdf(doc, out)
-    return [f"{len(pages)} sheets {style.paper} -> {out}"]
+    svgs = []
+    if svg:
+        for n, lines in enumerate(sheets):
+            svgs.append(f"{os.path.splitext(out)[0]}-foglio-{n + 1}.svg")
+            with open(svgs[-1], "w") as f:
+                f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                        + page_svg(lines, style, n, ink=spec.get("vector_ink"), opacity=1, layers=True) + "\n")
+    return {"pdf": out, "svgs": svgs, "sheets": len(sheets), "paper": style.paper}
 
 
 def audition(out: str, n: int, seed: int, text: str) -> None:
@@ -124,6 +134,8 @@ def main() -> None:
     l.add_argument("--hand", required=True, help="a name in hands.json")
     l.add_argument("--paper", choices=list(PAPER))
     l.add_argument("--out", required=True)
+    l.add_argument("--svg", action="store_true", help="also one SVG per sheet, ink only, no paper")
+    l.add_argument("--json", action="store_true", help="print what was written as JSON")
     c = sub.add_parser("card")
     c.add_argument("source")
     c.add_argument("--story", default="")
@@ -145,7 +157,8 @@ def main() -> None:
     r.add_argument("--out", required=True)
     args = p.parse_args()
     if args.cmd == "letter":
-        print(*letter_pdf(open(args.source).read(), args.hand, args.out, args.paper))
+        done = letter_pdf(open(args.source).read(), args.hand, args.out, args.paper, args.svg)
+        print(json.dumps(done) if args.json else f"{done['sheets']} sheets {done['paper']} -> {' '.join([done['pdf'], *done['svgs']])}")
     elif args.cmd == "card":
         print_pdf(card_html(open(args.source).read(), args.story, COLLANA, PAPER[args.paper]), args.out)
         print(f"card {args.paper} -> {args.out}")

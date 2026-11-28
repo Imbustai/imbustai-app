@@ -15,6 +15,7 @@ import type {
   GameRow,
   InteractionRow,
   InteractionTurnRow,
+  LetterPrintRow,
   RunRow,
   StoryCharacterRow,
   StoryRow,
@@ -50,6 +51,7 @@ export default async function AdminGameDetailPage({
     { data: openTurn },
     { data: calls },
     { data: run },
+    { data: prints },
   ] =
     await Promise.all([
       admin
@@ -72,6 +74,7 @@ export default async function AdminGameDetailPage({
         .maybeSingle(),
       admin.from('ai_calls').select('*').eq('game_id', gameId).order('created_at', { ascending: true }),
       admin.from('runs').select('*').eq('game_id', gameId).maybeSingle(),
+      admin.from('letter_prints').select('*').eq('game_id', gameId),
     ]);
   const callRows = (calls ?? []) as AiCallRow[];
   const runRow = (run as RunRow | null) ?? null;
@@ -167,6 +170,7 @@ export default async function AdminGameDetailPage({
           interactions={interactionList}
           story={(story as StoryRow | null) ?? undefined}
           userEmail={userEmail}
+          prints={(prints ?? []) as LetterPrintRow[]}
         />
       </Box>
       <TestHarnessCard

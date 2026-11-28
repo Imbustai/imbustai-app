@@ -12,6 +12,7 @@ import re
 from .page import Block
 
 DATE = re.compile(r"^[A-ZÀ-Ý][\w' ]+, (lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|\d)", re.I)
+INITIALS = re.compile(r"(?:[A-Z]\.\s?){1,2}")  # a Letter signed «F.» or «F. V.»
 
 
 def words_with_emphasis(text: str) -> tuple[str, set[int]]:
@@ -40,7 +41,8 @@ def blocks(markdown: str) -> list[Block]:
             out.append(Block(text, align="right", underline=under))
         elif i <= 1 and text.endswith(",") and len(text) < 40:
             out.append(Block(text, gap_before=1.2 if out else 0, underline=under))
-        elif not signed and len(text.split()) <= 2 and not text.endswith((".", "?", "!", ",")):
+        elif not signed and i > 1 and len(text.split()) <= 2 and (
+                not text.endswith((".", "?", "!", ",")) or INITIALS.fullmatch(text)):
             out.append(Block(text, align="signature", gap_before=0.9, underline=under))
             signed = True
         elif re.match(r"^P\.?\s?P?\.?\s?S\.", text):

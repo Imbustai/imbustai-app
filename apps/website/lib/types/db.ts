@@ -357,6 +357,26 @@ export interface RunReport {
   spend: { role: string; model: string; calls: number; usd: number }[];
 }
 
+/**
+ * A Letter written by hand (@imbustai/letters): storage paths in the private
+ * letter-prints bucket (see 20261128120000_letter_prints.sql).
+ */
+export interface LetterPrintRow {
+  interaction_id: string;
+  game_id: string;
+  /** The Hand that wrote it, a name in packages/letters/hands.json. */
+  hand: string;
+  paper: string;
+  sheets: number;
+  /** On coloured paper: for the Player and the admin. */
+  pdf_path: string;
+  /** One per sheet, ink only, no paper: for the admin. */
+  svg_paths: string[];
+  fingerprint: string;
+  created_at: string;
+  updated_at: string;
+}
+
 /** A Run: the QA Game an AI player plays under a cost cap (see 20261110120000_runs.sql). */
 export interface RunRow {
   game_id: string;
