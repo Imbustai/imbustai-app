@@ -106,6 +106,14 @@ def set_letter(blocks: list[Block], hand: Hand, style: Style) -> list[list[Line]
         # A one-line signature that does not fit goes into the bottom margin,
         # as a person squeezes it in, rather than alone on a new sheet.
         spill = max(bottom - 6.0, 0.0) if b.align == "signature" and len(lines) == 1 else 0.0
+        # When it does not fit even there, the last line before it goes over
+        # with it: a signature never sits alone on a sheet.
+        if (b.align == "signature" and len(lines) == 1 and len(pages[-1]) > 1
+                and y + (1 + b.gap_before) * style.line > H - bottom + spill):
+            carried = pages[-1].pop()
+            pages.append([carried])
+            carried.page, carried.y = len(pages) - 1, first_y
+            y = first_y
         for n, (idx, start) in enumerate(lines):
             advance(1 + (b.gap_before if n == 0 else 0), spill)
             line_w = sum(widths[i] for i in idx) + style.space * k * (len(idx) - 1)
