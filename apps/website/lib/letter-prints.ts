@@ -5,7 +5,7 @@ import type { InteractionRow, LetterPrintRow } from '@/lib/types/db';
 
 export const LETTER_PRINTS_BUCKET = 'letter-prints';
 
-/** pdf: on paper, for the Player and the admin. svg: one sheet, ink only, for the admin. */
+/** pdf: every sheet, ink alone, for the Player and the admin. svg: one sheet, line by line, for the admin. */
 export type PrintFormat = 'pdf' | 'svg';
 
 export function printHref(gameId: string, letterId: string, format: PrintFormat = 'pdf', sheet = 1): string {

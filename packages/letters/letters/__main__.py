@@ -42,9 +42,10 @@ def load_hand(name: str, learned: list[dict] | None = None) -> tuple[Hand, Style
 
 def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None, svg: bool = False,
                pick: bool = False, learned: list[dict] | None = None) -> dict:
-    """A Letter in a Character's hand: a PDF on coloured paper, and with `svg`
-    one SVG per sheet next to it (out-foglio-1.svg, …), ink only, no paper,
-    each line its own group: for a vector editor, and printing on real paper.
+    """A Letter in a Character's hand: a PDF of ink alone, no paper behind it
+    (printed at home it leaves no edges), and with `svg` one SVG per sheet
+    next to it (out-foglio-1.svg, …), each line its own group: for a vector
+    editor. The pen colour is the Hand's `style.ink`, returned as `ink`.
 
     With `pick`, every word is read back first and the illegible ones are
     retaken (pick.py); the retakes it picked are returned, to keep."""
@@ -66,7 +67,7 @@ def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None
     title = html.escape(os.path.splitext(os.path.basename(out))[0])
     body = "".join(f'<section class="sheet">{page_svg(lines, style, n)}</section>' for n, lines in enumerate(sheets))
     doc = (f'<!doctype html><html lang="it"><head><meta charset="utf-8"><title>{title}</title>'
-           f'<style>{paper_css(PAPER[style.paper], spec.get("paper", "#f6f1e4"))}</style></head><body>{body}</body></html>')
+           f'<style>{paper_css(PAPER[style.paper], None)}</style></head><body>{body}</body></html>')
     print_pdf(doc, out)
     svgs = []
     if svg:
@@ -75,7 +76,7 @@ def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None
             with open(svgs[-1], "w") as f:
                 f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                         + page_svg(lines, style, n, ink=spec.get("vector_ink"), opacity=1, layers=True) + "\n")
-    done = {"pdf": out, "svgs": svgs, "sheets": len(sheets), "paper": style.paper}
+    done = {"pdf": out, "svgs": svgs, "sheets": len(sheets), "paper": style.paper, "ink": style.ink}
     if pick:
         done["picked"] = [{"word": w, "retake": p.retake, "basis": hand.basis, "reading": p.reading.read,
                            "score": round(p.reading.score, 3)} for w, p in picked.items()]

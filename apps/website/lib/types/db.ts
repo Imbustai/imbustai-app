@@ -366,9 +366,11 @@ export interface LetterPrintRow {
   game_id: string;
   /** The Hand that wrote it, a name in packages/letters/hands.json. */
   hand: string;
+  /** The pen colour it was written in, #rrggbb (the Hand's style.ink). */
+  ink: string;
   paper: string;
   sheets: number;
-  /** On coloured paper: for the Player and the admin. */
+  /** Ink alone, no paper behind it: for the Player and the admin. */
   pdf_path: string;
   /** One per sheet, ink only, no paper: for the admin. */
   svg_paths: string[];

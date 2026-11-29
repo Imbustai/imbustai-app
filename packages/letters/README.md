@@ -6,7 +6,7 @@ The text is never written here. It comes from the Engine's seed (`packages/engin
 
 A Letter comes out in two copies:
 
-- **PDF on paper**: cream sheet with a faint grain, blue-black ink (the Hand's `paper` and `style.ink`). The Player and the admin download it from the Game.
+- **PDF, ink alone**: blue-black ink (the Hand's `style.ink`) and nothing behind it, so printed at home on any paper it leaves no edges. The Player and the admin download it from the Game; `letter_prints.ink` records the colour, as `hand` records the Hand.
 - **SVG, ink only**: one file per sheet, no paper behind it, each line its own group (`riga-1`, …), ink `vector_ink`. For the admin: open it in Affinity, adjust stroke and colour, print on real paper.
 
 ## Setup

@@ -1,6 +1,6 @@
 # Handwritten Letter prints are made by a worker, not by the website
 
-A Character's Letter can be downloaded as a sheet written by hand: a PDF on paper for the Player and the admin, and one SVG per sheet, ink only, for the admin to finish and print on real paper. `@imbustai/letters` writes it with the Character's Hand (PenGPT, Python), reads every word back with a handwriting recogniser (TrOCR) and retakes the illegible ones, prints it with headless Chromium, and uploads the files to a private Storage bucket recorded in `letter_prints`. The website only checks who asks and signs a short download URL.
+A Character's Letter can be downloaded as a sheet written by hand: a PDF of ink alone (no paper behind it, so it prints without edges) for the Player and the admin, and one SVG per sheet, line by line, for the admin to finish and print on real paper. `@imbustai/letters` writes it with the Character's Hand (PenGPT, Python), reads every word back with a handwriting recogniser (TrOCR) and retakes the illegible ones, prints it with headless Chromium, and uploads the files to a private Storage bucket recorded in `letter_prints`. The website only checks who asks and signs a short download URL.
 
 On the server this runs as its own process, `prints --all --watch 60` in `packages/letters/Dockerfile`: a second Coolify resource next to the website, which looks every minute for approved Letters with no print. The same command runs on a laptop (`prints --game <id>`), against any database.
 

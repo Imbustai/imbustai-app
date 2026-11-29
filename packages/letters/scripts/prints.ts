@@ -1,6 +1,6 @@
 /**
  * Writes Letters by hand and puts them where the Player and the admin
- * download them: a PDF on paper, and one SVG per sheet with ink only.
+ * download them: a PDF of ink alone, and one SVG per sheet, line by line.
  *
  *   pnpm --filter @imbustai/letters prints --game <id> [--letters 22,29] [--proof] [--dry] [--force] [--no-pick]
  *   pnpm --filter @imbustai/letters prints --all [--watch 60]
@@ -173,6 +173,7 @@ interface Written {
   svgs: string[];
   sheets: number;
   paper: string;
+  ink: string;
   picked?: Array<{ word: string; retake: number | string; basis: string; reading: string; score: number }>;
   reading?: { checked: number; illegible: number; picked: number; unread: string[] };
 }
@@ -221,7 +222,7 @@ async function printBatch(db: SupabaseClient, batch: Batch, opts: Options, hands
         ? `; read ${done.reading.checked} words, ${done.reading.illegible} illegible, ${done.reading.picked} retaken` +
           (done.reading.unread.length ? `, still unclear: ${done.reading.unread.join(' ')}` : '')
         : '';
-      console.log(`${name}: ${done.sheets} sheets ${done.paper} in ${seconds}s${read}`);
+      console.log(`${name}: ${done.sheets} sheets ${done.paper}, ink ${done.ink}, in ${seconds}s${read}`);
 
       if (done.picked?.length && !opts.dry) {
         const { error } = await db
@@ -244,6 +245,7 @@ async function printBatch(db: SupabaseClient, batch: Batch, opts: Options, hands
         interaction_id: letter.id,
         game_id: batch.gameId,
         hand: job.hand,
+        ink: done.ink,
         paper: done.paper,
         sheets: done.sheets,
         pdf_path: paths.pdf,
