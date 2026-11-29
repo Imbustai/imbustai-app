@@ -67,11 +67,11 @@ A long Letter written for the first time takes a few minutes (most of it writing
 
 ## The Hand in the browser
 
-`src/pen/` is the Hand in TypeScript, for previews: PenGPT's greedy inference (`model.ts`, from `vendor/pengpt/pen.py`, reading the same `hand.npz`), the marks `hand.py` draws (`hand.ts`: accents, elisions, punctuation, guillemets) and the page (`sheet.ts`: `letter.py`'s blocks and `page.py`'s lines). It writes the same ink as Python, to 10⁻¹⁶ (`src/pen/__tests__`, against fixtures written by Python), without retakes. In a browser it writes about a word every 0.7 s, so the admin's Engine editor runs it in Web Workers and fills the preview in as it goes; the model reaches the browser through `/api/admin/pengpt`, since GitHub serves it without CORS.
+`src/pen/` is the Hand in TypeScript, for previews: PenGPT's greedy inference (`model.ts`, from `vendor/pengpt/pen.py`, reading the same `hand.npz`), the marks `hand.py` draws (`hand.ts`: accents, elisions, punctuation, guillemets) and the page (`sheet.ts`: `letter.py`'s blocks and `page.py`'s lines). It writes the same ink as Python, to 10⁻¹⁶ (`src/pen/__tests__`, against fixtures written by Python), without retakes. In a browser it writes about a word every 0.7 s, so the Story page in the admin runs it in Web Workers and fills the preview in as it goes; the model reaches the browser through `/api/admin/pengpt`, since GitHub serves it without CORS.
 
 ## Which hand, which pen
 
-`hands.json` says who writes by hand and how they set a page. A Story can give each of those Characters another PenGPT writer and another pen colour: the admin chooses them in the Engine editor (`/admin/stories/<id>/engine`), with a live preview, and they are kept in `story_hands`. `prints` uses them for every Letter printed afterwards (Letters already printed keep their ink); another writer drops the retakes chosen by eye, which belong to the Hand's own writer. With no choice, the Hand's own writer and `style.ink` apply.
+`hands.json` says who writes by hand and how they set a page. A Story can give each of those Characters another PenGPT writer and another pen colour: the admin chooses them on the Story's page (`/admin/stories/<id>`, «Mani e penne», for engine-voss Stories), with a live preview, and they are kept in `story_hands`. `prints` uses them for every Letter printed afterwards (Letters already printed keep their ink); another writer drops the retakes chosen by eye, which belong to the Hand's own writer. With no choice, the Hand's own writer and `style.ink` apply.
 
 ## Hands
 

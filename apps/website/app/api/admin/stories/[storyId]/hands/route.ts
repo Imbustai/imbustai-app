@@ -4,7 +4,7 @@ import { requireAdmin } from '@/lib/require-admin';
 import { handsOfStory, storyHandsBodySchema } from '@/lib/story-hands';
 
 // PUT /api/admin/stories/[storyId]/hands — the writer and pen colour of the
-// Story's Characters that write by hand (Engine editor). Letters printed
+// Story's Characters that write by hand (the Story page, engine-voss). Letters printed
 // from now on use them; Letters already printed keep their ink.
 export async function PUT(request: Request, { params }: { params: Promise<{ storyId: string }> }) {
   const gate = await requireAdmin();

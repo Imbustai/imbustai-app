@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
 import { useTranslation } from '@imbustai/i18n';
 import { blocks, inkExtent, setSheet, sheetStyle, sheetSvg, PAPER, type Block, type Ink, type SheetStyle } from '@imbustai/letters/pen';
 import {
@@ -19,10 +18,8 @@ import {
   Typography,
 } from '@imbustai/ds';
 import { penPool } from '@/lib/handwriting/pen-pool';
-import { storyTitle } from '@/lib/story-i18n';
-import type { StoryRow } from '@/lib/types/db';
 import admin from '../admin-styles.module.css';
-import s from './voss-engine-editor.module.css';
+import s from './voss-engine-fields.module.css';
 
 /** A Character that writes by hand, as the editor shows it. */
 export interface CharacterHand {
@@ -295,8 +292,12 @@ function HandCard({ character, value, writers, modelFailed, onChange }: {
   );
 }
 
-export function VossEngineEditor({ story, characters }: { story: StoryRow; characters: CharacterHand[] }) {
-  const { t, locale } = useTranslation();
+/**
+ * engine-voss's own fields on the Story page: for now the hand and the pen of
+ * the Characters who write by hand, each beside a sheet of its Letter.
+ */
+export function VossEngineFields({ storyId, characters }: { storyId: string; characters: CharacterHand[] }) {
+  const { t } = useTranslation();
   const initial = useMemo(
     () => Object.fromEntries(characters.map((c) => [c.slug, { writer: c.writer, ink: c.ink }])) as Record<string, Choice>,
     [characters],
@@ -315,7 +316,7 @@ export function VossEngineEditor({ story, characters }: { story: StoryRow; chara
 
   async function save() {
     setStatus('saving');
-    const res = await fetch(`/api/admin/stories/${story.id}/hands`, {
+    const res = await fetch(`/api/admin/stories/${storyId}/hands`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ hands: characters.map((c) => ({ character_slug: c.slug, ...values[c.slug] })) }),
@@ -329,21 +330,11 @@ export function VossEngineEditor({ story, characters }: { story: StoryRow; chara
   }
 
   return (
-    <div>
-      <Box marginBottom="6">
-        <Inline gap="4">
-          <Link href="/admin/stories" className={admin.mutedLink}>← {t('storiesAdmin.backToList')}</Link>
-          <Link href={`/admin/stories/${story.id}`} className={admin.mutedLink}>{storyTitle(story, locale)}</Link>
-        </Inline>
-      </Box>
-
-      <Inline gap="3" align="baseline">
-        <Typography variant="h2" as="h1">{t('engineEditor.title')}</Typography>
-        <Badge variant="outline">{story.engine}</Badge>
-      </Inline>
+    <Box marginTop="8">
+      <Typography variant="h3" as="h2">{t('engineEditor.title')}</Typography>
       <Typography variant="body" tone="muted">{t('engineEditor.subtitle')}</Typography>
 
-      <Box marginTop="6">
+      <Box marginTop="4">
         <Stack gap="6">
           {characters.map((c) => (
             <HandCard
@@ -376,6 +367,6 @@ export function VossEngineEditor({ story, characters }: { story: StoryRow; chara
           </div>
         </Stack>
       </Box>
-    </div>
+    </Box>
   );
 }

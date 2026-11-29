@@ -182,7 +182,7 @@ interface Written {
 /** Writes, uploads and records one Game's Letters; returns the ids it failed on. */
 async function printBatch(db: SupabaseClient, batch: Batch, opts: Options, hands: Record<string, HandSpec>, skip: Set<string>) {
   const failed: string[] = [];
-  // The writer and ink the admin chose for this Story's Characters (Engine editor).
+  // The writer and ink the admin chose for this Story's Characters (the Story page).
   const { data: chosen, error: chosenError } = await db
     .from('story_hands')
     .select('character_slug, writer, ink')

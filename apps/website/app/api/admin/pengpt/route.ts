@@ -3,7 +3,7 @@ import { PEN_MODEL_URL } from '@imbustai/letters/pen';
 import { requireAdmin } from '@/lib/require-admin';
 
 // GET /api/admin/pengpt — the PenGPT handwriting model (5.8 MB, Apache-2.0)
-// for the Engine editor, which writes previews in the browser. GitHub serves
+// for the hands and pens on an engine-voss Story's page, which writes previews in the browser. GitHub serves
 // the release without CORS, so the server fetches it once and keeps it.
 
 let model: Promise<ArrayBuffer> | null = null;

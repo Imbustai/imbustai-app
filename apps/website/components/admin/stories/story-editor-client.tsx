@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from '@imbustai/i18n';
@@ -28,7 +28,7 @@ import {
   Stack,
   Typography,
 } from '@imbustai/ds';
-import { ENGINES_WITH_EDITOR, lifecycleBadgeVariant } from './stories-list-client';
+import { lifecycleBadgeVariant } from './stories-list-client';
 import s from '../admin-styles.module.css';
 
 type FieldType =
@@ -461,6 +461,7 @@ export function StoryEditorClient({
   clues,
   endings,
   activeGamesCount,
+  engineFields,
 }: {
   story: StoryRow;
   characters: StoryCharacterRow[];
@@ -469,7 +470,14 @@ export function StoryEditorClient({
   clues: StoryClueRow[];
   endings: StoryEndingRow[];
   activeGamesCount: number;
+  /**
+   * The fields of an Engine that keeps its Story in its own document
+   * (engine-voss): they replace engine-classic's time settings and modules.
+   * The Story's shop fields (titles, descriptions, price, lifecycle) stay.
+   */
+  engineFields?: ReactNode;
 }) {
+  const classic = !engineFields;
   const { t } = useTranslation();
   const router = useRouter();
   const [meta, setMeta] = useState({
@@ -532,16 +540,9 @@ export function StoryEditorClient({
   return (
     <div>
       <Box marginBottom="6">
-        <Inline gap="4" justify="space-between">
-          <Link href="/admin/stories" className={s.mutedLink}>
-            ← {t('storiesAdmin.backToList')}
-          </Link>
-          {ENGINES_WITH_EDITOR.has(story.engine) ? (
-            <Button asChild size="sm" variant="outline">
-              <Link href={`/admin/stories/${story.id}/engine`}>{t('storiesAdmin.editEngine')} →</Link>
-            </Button>
-          ) : null}
-        </Inline>
+        <Link href="/admin/stories" className={s.mutedLink}>
+          ← {t('storiesAdmin.backToList')}
+        </Link>
       </Box>
 
       <Inline gap="3">
@@ -549,6 +550,7 @@ export function StoryEditorClient({
         <Badge variant={lifecycleBadgeVariant(story.lifecycle)}>
           {t(`storiesAdmin.lifecycle.${story.lifecycle}`)}
         </Badge>
+        <Badge variant="outline">{story.engine}</Badge>
       </Inline>
 
       {activeGamesCount > 0 ? (
@@ -616,13 +618,16 @@ export function StoryEditorClient({
                     <Typography variant="caption" as="span">{t('storiesAdmin.fields.published')}</Typography>
                   </Inline>
                 </label>
-                <label>
-                  <Inline gap="2">
-                    <input type="checkbox" className={s.nativeCheckbox} checked={meta.allow_dynamic_npcs} onChange={(e) => set({ allow_dynamic_npcs: e.target.checked })} />
-                    <Typography variant="caption" as="span">{t('storiesAdmin.fields.allow_dynamic_npcs')}</Typography>
-                  </Inline>
-                </label>
+                {classic ? (
+                  <label>
+                    <Inline gap="2">
+                      <input type="checkbox" className={s.nativeCheckbox} checked={meta.allow_dynamic_npcs} onChange={(e) => set({ allow_dynamic_npcs: e.target.checked })} />
+                      <Typography variant="caption" as="span">{t('storiesAdmin.fields.allow_dynamic_npcs')}</Typography>
+                    </Inline>
+                  </label>
+                ) : null}
               </Box>
+              {classic ? (
               <Box gridColumn="span-full">
                 <Stack gap="1">
                   <Typography variant="caption" tone="muted" as="label">{t('storiesAdmin.fields.first_letter')}</Typography>
@@ -630,11 +635,13 @@ export function StoryEditorClient({
                   <Typography variant="caption" tone="muted">{t('storiesAdmin.hints.firstLetterLegacy')}</Typography>
                 </Stack>
               </Box>
+              ) : null}
             </Grid>
           </CardContent>
         </Card>
       </Box>
 
+      {classic ? (
       <Box marginTop="6">
         <Card>
           <CardHeader>
@@ -749,6 +756,7 @@ export function StoryEditorClient({
           </CardContent>
         </Card>
       </Box>
+      ) : null}
 
       <Box position="sticky" marginTop="4" paddingBottom="4">
         <Inline gap="3">
@@ -760,6 +768,10 @@ export function StoryEditorClient({
         </Inline>
       </Box>
 
+      {engineFields}
+
+      {classic ? (
+      <>
       <ResourceSection
         resource="characters"
         storyId={story.id}
@@ -831,6 +843,8 @@ export function StoryEditorClient({
         summary={(r) => `[${r.ending_key}] ${r.title}`}
         newRow={{ ending_key: '', title: '', conditions: {}, narrative_guidance: '' }}
       />
+      </>
+      ) : null}
     </div>
   );
 }

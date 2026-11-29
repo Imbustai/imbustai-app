@@ -18,7 +18,7 @@ function story(id: string, engine: string): StoryRow {
 afterEach(cleanup);
 
 describe('StoriesListClient: the Engine column', () => {
-  it("shows each Story's engine, and links the ones with an editor", () => {
+  it("shows each Story's engine, and Edit opens the Story whatever its engine", () => {
     render(
       <I18nProvider messages={messages} fallbackLocale="en">
         <StoriesListClient stories={[story('voss-roma-1987', 'engine-voss'), story('first-light', 'engine-classic')]} gamesByStory={{}} />
@@ -27,7 +27,7 @@ describe('StoriesListClient: the Engine column', () => {
     expect(screen.getByText('engine-voss')).toBeTruthy();
     expect(screen.getByText('engine-classic')).toBeTruthy();
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(hrefs).toContain('/admin/stories/voss-roma-1987/engine');
-    expect(hrefs).not.toContain('/admin/stories/first-light/engine');
+    expect(hrefs).toContain('/admin/stories/voss-roma-1987');
+    expect(hrefs.some((h) => h?.endsWith('/engine'))).toBe(false);
   });
 });

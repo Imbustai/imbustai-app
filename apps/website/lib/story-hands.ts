@@ -5,7 +5,7 @@ export type { StoryHandRow } from '@/lib/types/db';
 
 // Which Characters of a Story write by hand (packages/letters/hands.json) and
 // with which writer and pen colour: the Hand's own, or the Story's choice
-// from story_hands, set in the admin Engine editor.
+// from story_hands, set on the Story's page in the admin.
 
 interface HandSpec {
   characters?: string[];

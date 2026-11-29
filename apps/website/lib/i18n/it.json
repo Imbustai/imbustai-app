@@ -411,8 +411,7 @@
       "delay_max_lt_min": "Il ritardo max deve essere >= del min.",
       "visible_delay_max_lt_min": "Il ritardo di consegna max deve essere >= del min.",
       "not_found": "Non trovato."
-    },
-    "editEngine": "Editor dell'engine"
+    }
   },
   "replyAdmin": {
     "gameState": "Stato della partita",
@@ -502,9 +501,8 @@
     "downloadPdf": "Scarica il PDF"
   },
   "engineEditor": {
-    "title": "Editor dell'engine",
+    "title": "Mani e penne",
     "subtitle": "Le mani dei personaggi che scrivono a mano: con quale scrittura e con quale penna escono le loro lettere stampate.",
-    "noEditor": "L'engine {engine} non ha ancora un editor.",
     "hand": "Mano",
     "handOf": "Mano {n} di {total} del modello PenGPT",
     "previous": "Mano precedente",
@@ -533,7 +531,7 @@
     "previewNote": "Anteprima: la mano come scrive, prima dei retake. In stampa le parole illeggibili vengono riscritte.",
     "previewFailed": "L'anteprima non è riuscita.",
     "saveNote": "Valgono per le lettere stampate da ora in poi: quelle già stampate restano come sono.",
-    "save": "Salva",
+    "save": "Salva mani e penne",
     "saving": "Salvo…",
     "saved": "Salvato",
     "unsaved": "Modifiche non salvate",

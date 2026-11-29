@@ -397,7 +397,7 @@ export interface HandRetakeRow {
 
 /**
  * The writer and pen colour a Character of a Story writes by hand with, set in
- * the admin Engine editor (see 20261129140000_story_hands.sql). Admin only.
+ * the Story's admin page (see 20261129140000_story_hands.sql). Admin only.
  */
 export interface StoryHandRow {
   story_id: string;

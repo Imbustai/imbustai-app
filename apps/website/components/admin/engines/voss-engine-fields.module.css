@@ -1,4 +1,4 @@
-/* The Voss Engine editor: a Character's Hand beside a sheet of its Letter. */
+/* engine-voss fields on the Story page: a Character's Hand beside a sheet of its Letter. */
 
 .layout {
   display: grid;
@@ -111,12 +111,9 @@
   color: var(--ds-color-muted-foreground);
 }
 
-/* Always in reach while editing, without covering a card. */
+/* Hands and pens save on their own, apart from the Story's fields above. */
 .saveBar {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
   padding: var(--ds-space-3) var(--ds-space-4);
-  background: var(--ds-color-background);
-  border-top: 1px solid var(--ds-color-border);
+  border: 1px solid var(--ds-color-border);
+  background: var(--ds-color-card);
 }

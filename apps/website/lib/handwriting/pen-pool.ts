@@ -3,7 +3,7 @@
 import type { Ink } from '@imbustai/letters/pen';
 import type { PenReply, PenRequest } from './pen.worker';
 
-// A few pen workers for the Engine editor: a preview and a gallery of hands
+// A few pen workers for the hands and pens on the Story page: a preview and a gallery of hands
 // write side by side. A block already written is served from memory.
 
 interface Job {
