@@ -100,7 +100,10 @@
     "completed": "Completed",
     "inProgress": "In progress",
     "gameDetail": "Game",
-    "letters": "Letters"
+    "letters": "Letters",
+    "printPdf": "PDF",
+    "printSvgSheet": "SVG sheet {n}",
+    "printsHint": "Handwritten Letters: pnpm --filter @imbustai/letters prints --game {id}"
   },
   "admin": {
     "shellBrand": "Imbustai",
@@ -419,7 +422,8 @@
       "source_character_slug": "Source character",
       "ending_key": "Ending key",
       "conditions": "Conditions (JSON)",
-      "narrative_guidance": "Narrative guidance"
+      "narrative_guidance": "Narrative guidance",
+      "engine": "Engine"
     },
     "hints": {
       "slug": "Lowercase letters, numbers, underscores.",
@@ -527,6 +531,44 @@
     "hideEarlier": "Hide earlier letters",
     "noReplyYet": "No reply yet",
     "noLettersYet": "No letters",
-    "writeToOthers": "Write to someone else"
+    "writeToOthers": "Write to someone else",
+    "downloadPdf": "Download the PDF"
+  },
+  "engineEditor": {
+    "title": "Hands and pens",
+    "subtitle": "The hands of the Characters who write by hand: the handwriting and the pen their printed Letters come out in.",
+    "hand": "Hand",
+    "handOf": "Hand {n} of {total} in the PenGPT model",
+    "previous": "Previous hand",
+    "next": "Next hand",
+    "random": "Random",
+    "browse": "Browse hands",
+    "closeGallery": "Close the gallery",
+    "galleryHint": "Each hand writes the Character's salutation. Click one to choose it.",
+    "previousHands": "Previous",
+    "nextHands": "More hands",
+    "unknownWriter": "There is no hand with this code.",
+    "penColor": "Pen colour",
+    "inks": {
+      "blueBlack": "Blue-black",
+      "black": "Black",
+      "blue": "Blue",
+      "sepia": "Sepia",
+      "violet": "Violet",
+      "green": "Dark green"
+    },
+    "reset": "Back to the original hand ({writer})",
+    "changed": "Changed",
+    "loadingModel": "Loading the pen (6 MB)…",
+    "modelFailed": "Could not load the pen model.",
+    "writing": "Writing… {done} of {total} words",
+    "previewNote": "Preview: the hand as it writes, before retakes. In print, illegible words are written again.",
+    "previewFailed": "The preview failed.",
+    "saveNote": "They apply to Letters printed from now on: Letters already printed stay as they are.",
+    "save": "Save hands and pens",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "unsaved": "Unsaved changes",
+    "saveFailed": "Could not save"
   }
 }

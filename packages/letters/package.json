@@ -3,11 +3,26 @@
   "version": "0.0.1",
   "private": true,
   "description": "Prints a Story's paper: Character Letters written by hand with PenGPT, and printed cards.",
+  "main": "./src/pen/index.ts",
+  "types": "./src/pen/index.ts",
+  "exports": {
+    "./pen": "./src/pen/index.ts",
+    "./prints": "./src/prints.ts",
+    "./hands.json": "./hands.json"
+  },
   "scripts": {
     "setup": "sh setup.sh",
     "letter": ".venv/bin/python -m letters letter",
     "card": ".venv/bin/python -m letters card",
     "audition": ".venv/bin/python -m letters audition",
-    "voss": "pnpm run card ../engine-voss/seed/text/opening/rules-card.md --story \"L'ombra di Voss\" --out prints/voss/00-introduzione.pdf && pnpm run letter ../engine-voss/seed/text/opening/voss-letter.md --hand voss --out prints/voss/01-lettera-voss.pdf"
+    "voss": "pnpm run card ../engine-voss/seed/text/opening/rules-card.md --story \"L'ombra di Voss\" --out prints/voss/00-introduzione.pdf && pnpm run letter ../engine-voss/seed/text/opening/voss-letter.md --hand voss --out prints/voss/01-lettera-voss.pdf",
+    "proof": ".venv/bin/python -m letters proof",
+    "retake": ".venv/bin/python -m letters retake",
+    "prints": "tsx scripts/prints.ts"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.99.2",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0"
   }
 }

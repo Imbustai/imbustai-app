@@ -100,7 +100,10 @@
     "completed": "Completata",
     "inProgress": "In corso",
     "gameDetail": "Partita",
-    "letters": "Lettere"
+    "letters": "Lettere",
+    "printPdf": "PDF",
+    "printSvgSheet": "SVG foglio {n}",
+    "printsHint": "Lettere scritte a mano: pnpm --filter @imbustai/letters prints --game {id}"
   },
   "admin": {
     "shellBrand": "Imbustai",
@@ -419,7 +422,8 @@
       "source_character_slug": "Personaggio fonte",
       "ending_key": "Chiave finale",
       "conditions": "Condizioni (JSON)",
-      "narrative_guidance": "Indicazioni narrative"
+      "narrative_guidance": "Indicazioni narrative",
+      "engine": "Engine"
     },
     "hints": {
       "slug": "Lettere minuscole, numeri, underscore.",
@@ -527,6 +531,44 @@
     "hideEarlier": "Nascondi le lettere precedenti",
     "noReplyYet": "Nessuna risposta, per ora",
     "noLettersYet": "Nessuna lettera",
-    "writeToOthers": "Scrivi a qualcun altro"
+    "writeToOthers": "Scrivi a qualcun altro",
+    "downloadPdf": "Scarica il PDF"
+  },
+  "engineEditor": {
+    "title": "Mani e penne",
+    "subtitle": "Le mani dei personaggi che scrivono a mano: con quale scrittura e con quale penna escono le loro lettere stampate.",
+    "hand": "Mano",
+    "handOf": "Mano {n} di {total} del modello PenGPT",
+    "previous": "Mano precedente",
+    "next": "Mano successiva",
+    "random": "A caso",
+    "browse": "Sfoglia le mani",
+    "closeGallery": "Chiudi la galleria",
+    "galleryHint": "Ogni mano scrive l'intestazione del personaggio. Clicca per sceglierla.",
+    "previousHands": "Precedenti",
+    "nextHands": "Altre mani",
+    "unknownWriter": "Non esiste una mano con questo codice.",
+    "penColor": "Colore della penna",
+    "inks": {
+      "blueBlack": "Blu-nero",
+      "black": "Nero",
+      "blue": "Blu",
+      "sepia": "Seppia",
+      "violet": "Viola",
+      "green": "Verde scuro"
+    },
+    "reset": "Torna alla mano originale ({writer})",
+    "changed": "Modificata",
+    "loadingModel": "Carico la penna (6 MB)…",
+    "modelFailed": "Non riesco a caricare il modello della penna.",
+    "writing": "Sto scrivendo… {done} di {total} parole",
+    "previewNote": "Anteprima: la mano come scrive, prima dei retake. In stampa le parole illeggibili vengono riscritte.",
+    "previewFailed": "L'anteprima non è riuscita.",
+    "saveNote": "Valgono per le lettere stampate da ora in poi: quelle già stampate restano come sono.",
+    "save": "Salva mani e penne",
+    "saving": "Salvo…",
+    "saved": "Salvato",
+    "unsaved": "Modifiche non salvate",
+    "saveFailed": "Salvataggio non riuscito"
   }
 }

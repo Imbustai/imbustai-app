@@ -1,0 +1,119 @@
+/* engine-voss fields on the Story page: a Character's Hand beside a sheet of its Letter. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
+  gap: var(--ds-space-8);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The Letter as it comes out of the printer: ink on a white sheet. */
+.sheet {
+  background: #fff;
+  border: 1px solid var(--ds-color-border);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 8px 24px rgb(0 0 0 / 8%);
+  line-height: 0;
+}
+
+.sheet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sheetEmpty {
+  min-height: 12rem;
+}
+
+.mono input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.colorRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.colorInput {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: none;
+  cursor: pointer;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+
+.swatch {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--ds-color-background);
+  box-shadow: 0 0 0 1px var(--ds-color-border);
+  cursor: pointer;
+}
+
+.swatchActive {
+  box-shadow: 0 0 0 2px var(--ds-color-primary);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--ds-space-3);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  background: #fff;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  text-align: left;
+  cursor: pointer;
+  min-block-size: 4.5rem;
+}
+
+.tile:hover {
+  border-color: var(--ds-color-foreground);
+}
+
+.tileSelected {
+  border-color: var(--ds-color-primary);
+  box-shadow: 0 0 0 1px var(--ds-color-primary);
+}
+
+.tile svg {
+  display: block;
+  max-width: 100%;
+  height: 2.4rem;
+  width: auto;
+}
+
+.tileLabel {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: var(--ds-color-muted-foreground);
+}
+
+/* Hands and pens save on their own, apart from the Story's fields above. */
+.saveBar {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 1px solid var(--ds-color-border);
+  background: var(--ds-color-card);
+}

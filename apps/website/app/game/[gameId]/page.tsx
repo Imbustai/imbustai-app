@@ -48,11 +48,15 @@ export default async function PlayPage({
   // Letters through the USER's client: RLS hides future-visible_from letters
   // and everything that isn't theirs — defense in depth over UI filtering.
   const supabase = await createClient();
-  const { data: letters } = await supabase
-    .from('interactions')
-    .select('*')
-    .eq('game_id', gameId)
-    .order('letter_number', { ascending: true });
+  const [{ data: letters }, { data: prints }] = await Promise.all([
+    supabase
+      .from('interactions')
+      .select('*')
+      .eq('game_id', gameId)
+      .order('letter_number', { ascending: true }),
+    // Letters written by hand: RLS shows a print only with its Letter.
+    supabase.from('letter_prints').select('interaction_id').eq('game_id', gameId),
+  ]);
 
   return (
     <PlayClient
@@ -68,6 +72,7 @@ export default async function PlayPage({
       initialTurnNumbers={status.turnNumbers}
       allCharacters={allCharacters}
       rulesCard={status.rulesCard}
+      printed={((prints ?? []) as Array<{ interaction_id: string }>).map((p) => p.interaction_id)}
     />
   );
 }

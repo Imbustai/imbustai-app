@@ -141,6 +141,7 @@ export function StoriesListClient({
                 <TableRow>
                   <TableHead>{t('storiesAdmin.fields.title')}</TableHead>
                   <TableHead>{t('storiesAdmin.fields.slug')}</TableHead>
+                  <TableHead>{t('storiesAdmin.fields.engine')}</TableHead>
                   <TableHead>{t('storiesAdmin.fields.lifecycle')}</TableHead>
                   <TableHead>{t('storiesAdmin.fields.published')}</TableHead>
                   <TableHead>{t('storiesAdmin.games')}</TableHead>
@@ -159,6 +160,9 @@ export function StoriesListClient({
                       </TableCell>
                       <TableCell>
                         <Typography variant="caption" tone="muted" as="span">{story.slug}</Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Typography variant="caption" tone="muted" as="span">{story.engine}</Typography>
                       </TableCell>
                       <TableCell>
                         <Badge variant={lifecycleBadgeVariant(story.lifecycle)}>

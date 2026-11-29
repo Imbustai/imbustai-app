@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { StoryEditorClient } from '@/components/admin/stories/story-editor-client';
+import { VossEngineFields } from '@/components/admin/engines/voss-engine-fields';
+import { loadVossHands } from '@/lib/voss-hands';
 import { StartRunCard } from '@/components/games/start-run-card';
 import { Box } from '@imbustai/ds';
 import { DEFAULT_RUN_CAP_USD } from '@/lib/runs';
@@ -40,10 +42,14 @@ export default async function AdminStoryEditorPage({
     admin.from('ai_model_pricing').select('model').order('model'),
   ]);
   const row = story as StoryRow;
+  // An Engine that keeps its Story in its own document brings its own fields.
+  const engineFields =
+    row.engine === 'engine-voss' ? <VossEngineFields storyId={row.id} characters={await loadVossHands(admin, row)} /> : undefined;
 
   return (
     <>
     <StoryEditorClient
+      engineFields={engineFields}
       story={story as StoryRow}
       characters={(characters.data ?? []) as StoryCharacterRow[]}
       facts={(facts.data ?? []) as StoryFactRow[]}
