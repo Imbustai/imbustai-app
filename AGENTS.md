@@ -42,7 +42,7 @@ Speak the glossary: `CONTEXT-MAP.md` → `packages/story-runtime/CONTEXT.md` (St
 | Story runtime (Hook contract, hook context, providers, pricing, Runs) | `packages/story-runtime/` (`@imbustai/story-runtime`) |
 | Turn lifecycle and persistence (calls the Hooks) | `apps/website/lib/game-host.ts`, `apps/website/lib/reply-workflow.ts`; Engines registered in `apps/website/lib/engines/` |
 | Engines | `packages/engine-<name>/` (`engine-classic`, `engine-voss`) |
-| Letters printed by hand (a PenGPT Hand per Character, retakes picked by TrOCR), cards; PDF and SVG prints; the print worker | `packages/letters/` (`@imbustai/letters`, Python + a `prints` command; `Dockerfile` for the worker, [ADR 0005](docs/adr/0005-letter-prints-made-by-a-worker.md)) |
+| Letters printed by hand (a PenGPT Hand per Character, retakes picked by TrOCR), cards; PDF and SVG prints; the print worker; the Hand in TypeScript for previews (`src/pen`) | `packages/letters/` (`@imbustai/letters`, Python + a `prints` command; `Dockerfile` for the worker, [ADR 0005](docs/adr/0005-letter-prints-made-by-a-worker.md)) |
 | Website app | `apps/website/` |
 | Developer docs app | `apps/developer/` |
 | DB migrations | `supabase/migrations/` |

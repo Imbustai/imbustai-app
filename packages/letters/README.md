@@ -7,7 +7,7 @@ The text is never written here. It comes from the Engine's seed (`packages/engin
 A Letter comes out in two copies:
 
 - **PDF, ink alone**: blue-black ink (the Hand's `style.ink`) and nothing behind it, so printed at home on any paper it leaves no edges. The Player and the admin download it from the Game; `letter_prints.ink` records the colour, as `hand` records the Hand.
-- **SVG, ink only**: one file per sheet, no paper behind it, each line its own group (`riga-1`, …), ink `vector_ink`. For the admin: open it in Affinity, adjust stroke and colour, print on real paper.
+- **SVG, ink only**: one file per sheet, no paper behind it, each line its own group (`riga-1`, …), in the same pen colour. For the admin: open it in Affinity, adjust stroke and colour, print on real paper.
 
 ## Setup
 
@@ -64,6 +64,14 @@ A long Letter written for the first time takes a few minutes (most of it writing
 - **A signature never sits alone on a sheet**: a one-line signature that does not fit goes into the bottom margin, as a person squeezes it in; when it does not fit even there, the last line before it goes over to the new sheet with it.
 - **The page** (`letters/page.py`): place and date on the right, salutation, indented paragraphs, signature, P.S.; baselines that drift a little, lines that tilt, sheets numbered «- 2 -» from the second. *Emphasis* is underlined.
 - The model's raw strokes are cached in `.cache/strokes/` by hand and text: the first run of a long Letter takes a few minutes, every run after it (new retakes, layout, marks) about two seconds, and a Letter comes out the same every time.
+
+## The Hand in the browser
+
+`src/pen/` is the Hand in TypeScript, for previews: PenGPT's greedy inference (`model.ts`, from `vendor/pengpt/pen.py`, reading the same `hand.npz`), the marks `hand.py` draws (`hand.ts`: accents, elisions, punctuation, guillemets) and the page (`sheet.ts`: `letter.py`'s blocks and `page.py`'s lines). It writes the same ink as Python, to 10⁻¹⁶ (`src/pen/__tests__`, against fixtures written by Python), without retakes. In a browser it writes about a word every 0.7 s, so the admin's Engine editor runs it in Web Workers and fills the preview in as it goes; the model reaches the browser through `/api/admin/pengpt`, since GitHub serves it without CORS.
+
+## Which hand, which pen
+
+`hands.json` says who writes by hand and how they set a page. A Story can give each of those Characters another PenGPT writer and another pen colour: the admin chooses them in the Engine editor (`/admin/stories/<id>/engine`), with a live preview, and they are kept in `story_hands`. `prints` uses them for every Letter printed afterwards (Letters already printed keep their ink); another writer drops the retakes chosen by eye, which belong to the Hand's own writer. With no choice, the Hand's own writer and `style.ink` apply.
 
 ## Hands
 

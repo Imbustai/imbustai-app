@@ -26,9 +26,19 @@ export interface PrintRow {
   svg_paths: string[];
 }
 
+/** A Story's choice of writer and ink for one Character (story_hands). */
+export interface StoryHand {
+  character_slug: string;
+  writer: string;
+  ink: string;
+}
+
 export interface PrintJob {
   letter: LetterRow;
   hand: string;
+  /** The writer and ink it is printed with: the Story's choice, else the Hand's own. */
+  writer: string;
+  ink: string;
   fingerprint: string;
   /** Already printed with this text and this Hand. */
   upToDate: boolean;
@@ -67,6 +77,18 @@ export function fingerprint(content: string, hand: HandSpec, renderer: string[])
 }
 
 /**
+ * A Hand as a Story uses it: its own spec with the Story's writer and ink.
+ * Retakes picked by eye belong to the Hand's own writer, so another writer
+ * goes without them.
+ */
+export function chosenHand(spec: HandSpec, chosen?: Pick<StoryHand, 'writer' | 'ink'>): HandSpec {
+  if (!chosen) return spec;
+  const style = (spec.style ?? {}) as Record<string, unknown>;
+  const own = chosen.writer === spec.writer;
+  return { ...spec, writer: chosen.writer, style: { ...style, ink: chosen.ink }, ...(own ? {} : { retakes: {} }) };
+}
+
+/**
  * The Letters a Character with a Hand wrote: Letters and epilogues, never
  * Dispatches (clippings are print, not handwriting) nor the Player's own.
  */
@@ -78,6 +100,8 @@ export function printJobs(input: {
   renderer: string[];
   /** Only these letter numbers; empty = every printable Letter. */
   only?: number[];
+  /** The Story's writer and ink per Character, from story_hands. */
+  chosen?: StoryHand[];
 }): PrintJob[] {
   const byCharacter = handsByCharacter(input.hands);
   const printed = new Map(input.prints.map((p) => [p.interaction_id, p]));
@@ -88,9 +112,12 @@ export function printJobs(input: {
     if (only.size && !only.has(letter.letter_number)) continue;
     const hand = byCharacter.get(`${input.storySlug}/${letter.character_slug}`);
     if (!hand) continue;
-    const fp = fingerprint(letter.content, input.hands[hand], input.renderer);
+    const spec = chosenHand(input.hands[hand], input.chosen?.find((c) => c.character_slug === letter.character_slug));
+    const fp = fingerprint(letter.content, spec, input.renderer);
     const previous = printed.get(letter.id) ?? null;
-    jobs.push({ letter, hand, fingerprint: fp, upToDate: previous?.fingerprint === fp, previous });
+    const writer = String(spec.writer);
+    const ink = String((spec.style as { ink?: string } | undefined)?.ink ?? '#1c2a5c');
+    jobs.push({ letter, hand, writer, ink, fingerprint: fp, upToDate: previous?.fingerprint === fp, previous });
   }
   return jobs;
 }

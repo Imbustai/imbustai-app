@@ -74,6 +74,9 @@ importers:
       '@imbustai/i18n':
         specifier: workspace:*
         version: link:packages/i18n
+      '@imbustai/letters':
+        specifier: workspace:*
+        version: link:packages/letters
       '@imbustai/story-runtime':
         specifier: workspace:*
         version: link:packages/story-runtime

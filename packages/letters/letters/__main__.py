@@ -29,19 +29,28 @@ HANDS = os.path.join(ROOT, "hands.json")
 COLLANA = "Romanzi Epistolari Imbustai"
 
 
-def load_hand(name: str, learned: list[dict] | None = None) -> tuple[Hand, Style, dict]:
+def load_hand(name: str, learned: list[dict] | None = None, writer: str | None = None,
+              ink: str | None = None) -> tuple[Hand, Style, dict]:
     """A Hand from hands.json, with retakes picked earlier (`learned`, as kept in
-    hand_retakes) under the ones a person chose."""
+    hand_retakes) under the ones a person chose.
+
+    `writer` and `ink` are the Story's choice (story_hands, edited in the
+    admin): another writer drops the person's retakes, which were chosen for
+    the writer in hands.json."""
     spec = json.load(open(HANDS))[name]
-    hand = Hand(spec["writer"], spec.get("temperature", 0.0), spec.get("top_k"), spec.get("seed", 0))
+    own = writer in (None, spec["writer"])
+    hand = Hand(writer or spec["writer"], spec.get("temperature", 0.0), spec.get("top_k"), spec.get("seed", 0))
     picked = {r["word"]: r["retake"] for r in learned or [] if r.get("basis") == hand.basis}
-    hand.retakes = {**picked, **spec.get("retakes", {})}
+    hand.retakes = {**picked, **(spec.get("retakes", {}) if own else {})}
     style = Style(**{k: tuple(v) if k == "margin" else v for k, v in spec.get("style", {}).items()})
+    if ink:
+        style.ink = ink
     return hand, style, spec
 
 
 def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None, svg: bool = False,
-               pick: bool = False, learned: list[dict] | None = None) -> dict:
+               pick: bool = False, learned: list[dict] | None = None, writer: str | None = None,
+               ink: str | None = None) -> dict:
     """A Letter in a Character's hand: a PDF of ink alone, no paper behind it
     (printed at home it leaves no edges), and with `svg` one SVG per sheet
     next to it (out-foglio-1.svg, …), each line its own group: for a vector
@@ -49,7 +58,7 @@ def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None
 
     With `pick`, every word is read back first and the illegible ones are
     retaken (pick.py); the retakes it picked are returned, to keep."""
-    hand, style, spec = load_hand(hand_name, learned)
+    hand, style, spec = load_hand(hand_name, learned, writer, ink)
     if paper:
         style.paper = paper
     picked, report = {}, None
@@ -75,8 +84,8 @@ def letter_pdf(markdown: str, hand_name: str, out: str, paper: str | None = None
             svgs.append(f"{os.path.splitext(out)[0]}-foglio-{n + 1}.svg")
             with open(svgs[-1], "w") as f:
                 f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
-                        + page_svg(lines, style, n, ink=spec.get("vector_ink"), opacity=1, layers=True) + "\n")
-    done = {"pdf": out, "svgs": svgs, "sheets": len(sheets), "paper": style.paper, "ink": style.ink}
+                        + page_svg(lines, style, n, opacity=1, layers=True) + "\n")
+    done = {"pdf": out, "svgs": svgs, "sheets": len(sheets), "paper": style.paper, "ink": style.ink, "writer": hand.writer}
     if pick:
         done["picked"] = [{"word": w, "retake": p.retake, "basis": hand.basis, "reading": p.reading.read,
                            "score": round(p.reading.score, 3)} for w, p in picked.items()]
@@ -160,6 +169,8 @@ def main() -> None:
     l.add_argument("--json", action="store_true", help="print what was written as JSON")
     l.add_argument("--pick", action="store_true", help="read every word back first, and retake the illegible ones")
     l.add_argument("--learned", help="retakes picked for this Hand before: a JSON list of hand_retakes rows")
+    l.add_argument("--writer", help="another PenGPT writer for this Hand (the Story's choice)")
+    l.add_argument("--ink", help="another pen colour, #rrggbb (the Story's choice)")
     c = sub.add_parser("card")
     c.add_argument("source")
     c.add_argument("--story", default="")
@@ -182,7 +193,8 @@ def main() -> None:
     args = p.parse_args()
     if args.cmd == "letter":
         learned = json.load(open(args.learned)) if args.learned else None
-        done = letter_pdf(open(args.source).read(), args.hand, args.out, args.paper, args.svg, args.pick, learned)
+        done = letter_pdf(open(args.source).read(), args.hand, args.out, args.paper, args.svg, args.pick, learned,
+                          args.writer, args.ink)
         print(json.dumps(done) if args.json else f"{done['sheets']} sheets {done['paper']} -> {' '.join([done['pdf'], *done['svgs']])}")
     elif args.cmd == "card":
         print_pdf(card_html(open(args.source).read(), args.story, COLLANA, PAPER[args.paper]), args.out)

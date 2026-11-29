@@ -27,6 +27,9 @@ import {
 } from '@imbustai/ds';
 import s from '../admin-styles.module.css';
 
+/** Engines with an editor of their own in the admin (/admin/stories/[id]/engine). */
+export const ENGINES_WITH_EDITOR = new Set(['engine-voss']);
+
 export function lifecycleBadgeVariant(lifecycle: StoryRow['lifecycle']) {
   return lifecycle === 'released'
     ? 'default'
@@ -141,6 +144,7 @@ export function StoriesListClient({
                 <TableRow>
                   <TableHead>{t('storiesAdmin.fields.title')}</TableHead>
                   <TableHead>{t('storiesAdmin.fields.slug')}</TableHead>
+                  <TableHead>{t('storiesAdmin.fields.engine')}</TableHead>
                   <TableHead>{t('storiesAdmin.fields.lifecycle')}</TableHead>
                   <TableHead>{t('storiesAdmin.fields.published')}</TableHead>
                   <TableHead>{t('storiesAdmin.games')}</TableHead>
@@ -161,6 +165,15 @@ export function StoriesListClient({
                         <Typography variant="caption" tone="muted" as="span">{story.slug}</Typography>
                       </TableCell>
                       <TableCell>
+                        {ENGINES_WITH_EDITOR.has(story.engine) ? (
+                          <Link href={`/admin/stories/${story.id}/engine`} className={s.mutedLink} title={t('storiesAdmin.editEngine')}>
+                            <Typography variant="caption" as="span">{story.engine}</Typography>
+                          </Link>
+                        ) : (
+                          <Typography variant="caption" tone="muted" as="span">{story.engine}</Typography>
+                        )}
+                      </TableCell>
+                      <TableCell>
                         <Badge variant={lifecycleBadgeVariant(story.lifecycle)}>
                           {t(`storiesAdmin.lifecycle.${story.lifecycle}`)}
                         </Badge>
@@ -179,6 +192,11 @@ export function StoriesListClient({
                           <Button asChild size="sm" variant="outline">
                             <Link href={`/admin/stories/${story.id}`}>{t('storiesAdmin.edit')}</Link>
                           </Button>
+                          {ENGINES_WITH_EDITOR.has(story.engine) ? (
+                            <Button asChild size="sm" variant="outline">
+                              <Link href={`/admin/stories/${story.id}/engine`}>{t('storiesAdmin.editEngine')}</Link>
+                            </Button>
+                          ) : null}
                           <Button
                             size="sm"
                             variant="ghost"

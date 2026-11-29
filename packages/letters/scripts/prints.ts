@@ -26,7 +26,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { handed, printJobs, storagePaths, type HandSpec, type LetterRow, type PrintRow } from '../src/prints';
+import { handed, printJobs, storagePaths, type HandSpec, type LetterRow, type PrintRow, type StoryHand } from '../src/prints';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PYTHON = join(ROOT, '.venv', 'bin', 'python');
@@ -100,17 +100,18 @@ function database(): SupabaseClient {
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
-type LetterWithGame = LetterRow & { game_id: string; games: { stories: { slug: string } } };
+type LetterWithGame = LetterRow & { game_id: string; games: { story_id: string; stories: { slug: string } } };
 
 /** One Game's Letters that need a print, grouped with their Story. */
 interface Batch {
   gameId: string;
+  storyId: string;
   storySlug: string;
   letters: LetterRow[];
   prints: PrintRow[];
 }
 
-const LETTER = 'id, game_id, role, kind, character_slug, letter_number, content, games!inner(stories!inner(slug))';
+const LETTER = 'id, game_id, role, kind, character_slug, letter_number, content, games!inner(story_id, stories!inner(slug))';
 
 async function oneGame(db: SupabaseClient, gameId: string): Promise<Batch[]> {
   const [{ data: letters, error: lettersError }, { data: prints, error: printsError }] = await Promise.all([
@@ -121,7 +122,7 @@ async function oneGame(db: SupabaseClient, gameId: string): Promise<Batch[]> {
   if (printsError) throw new Error(`letter_prints: ${printsError.message}`);
   const rows = (letters ?? []) as unknown as LetterWithGame[];
   if (!rows.length) return [];
-  return [{ gameId, storySlug: rows[0].games.stories.slug, letters: rows, prints: (prints ?? []) as PrintRow[] }];
+  return [{ gameId, storyId: rows[0].games.story_id, storySlug: rows[0].games.stories.slug, letters: rows, prints: (prints ?? []) as PrintRow[] }];
 }
 
 /** Every Game's Letters by a Character with a Hand that have no print yet. */
@@ -145,7 +146,7 @@ async function unprinted(db: SupabaseClient, hands: Record<string, HandSpec>): P
   }
   const batches = new Map<string, Batch>();
   for (const row of rows) {
-    const batch = batches.get(row.game_id) ?? { gameId: row.game_id, storySlug: row.games.stories.slug, letters: [], prints: [] };
+    const batch = batches.get(row.game_id) ?? { gameId: row.game_id, storyId: row.games.story_id, storySlug: row.games.stories.slug, letters: [], prints: [] };
     batch.letters.push(row);
     batches.set(row.game_id, batch);
   }
@@ -181,6 +182,12 @@ interface Written {
 /** Writes, uploads and records one Game's Letters; returns the ids it failed on. */
 async function printBatch(db: SupabaseClient, batch: Batch, opts: Options, hands: Record<string, HandSpec>, skip: Set<string>) {
   const failed: string[] = [];
+  // The writer and ink the admin chose for this Story's Characters (Engine editor).
+  const { data: chosen, error: chosenError } = await db
+    .from('story_hands')
+    .select('character_slug, writer, ink')
+    .eq('story_id', batch.storyId);
+  if (chosenError) throw new Error(`story_hands: ${chosenError.message}`);
   const jobs = printJobs({
     storySlug: batch.storySlug,
     letters: batch.letters,
@@ -188,6 +195,7 @@ async function printBatch(db: SupabaseClient, batch: Batch, opts: Options, hands
     hands,
     renderer: renderer(),
     only: opts.only,
+    chosen: (chosen ?? []) as StoryHand[],
   });
   if (!jobs.length && opts.game) console.log(`No Letter to print in ${batch.storySlug}: no Character of this Story has a Hand, or --letters matched none.`);
 
@@ -210,7 +218,7 @@ async function printBatch(db: SupabaseClient, batch: Batch, opts: Options, hands
         continue;
       }
 
-      const argv = ['letter', source, '--hand', job.hand, '--out', join(dir, 'lettera.pdf'), '--svg', '--json'];
+      const argv = ['letter', source, '--hand', job.hand, '--writer', job.writer, '--ink', job.ink, '--out', join(dir, 'lettera.pdf'), '--svg', '--json'];
       if (opts.pick) {
         writeFileSync(join(dir, 'learned.json'), JSON.stringify(await learnedRetakes(db, job.hand)));
         argv.push('--pick', '--learned', join(dir, 'learned.json'));
@@ -222,7 +230,7 @@ async function printBatch(db: SupabaseClient, batch: Batch, opts: Options, hands
         ? `; read ${done.reading.checked} words, ${done.reading.illegible} illegible, ${done.reading.picked} retaken` +
           (done.reading.unread.length ? `, still unclear: ${done.reading.unread.join(' ')}` : '')
         : '';
-      console.log(`${name}: ${done.sheets} sheets ${done.paper}, ink ${done.ink}, in ${seconds}s${read}`);
+      console.log(`${name}: ${done.sheets} sheets ${done.paper}, ${job.writer} in ${done.ink}, in ${seconds}s${read}`);
 
       if (done.picked?.length && !opts.dry) {
         const { error } = await db

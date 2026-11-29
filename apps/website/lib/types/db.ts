@@ -395,6 +395,21 @@ export interface HandRetakeRow {
   created_at: string;
 }
 
+/**
+ * The writer and pen colour a Character of a Story writes by hand with, set in
+ * the admin Engine editor (see 20261129140000_story_hands.sql). Admin only.
+ */
+export interface StoryHandRow {
+  story_id: string;
+  character_slug: string;
+  /** A PenGPT writer id, e.g. x4xl0. */
+  writer: string;
+  /** #rrggbb. */
+  ink: string;
+  created_at: string;
+  updated_at: string;
+}
+
 /** A Run: the QA Game an AI player plays under a cost cap (see 20261110120000_runs.sql). */
 export interface RunRow {
   game_id: string;

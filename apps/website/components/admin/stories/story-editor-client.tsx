@@ -28,7 +28,7 @@ import {
   Stack,
   Typography,
 } from '@imbustai/ds';
-import { lifecycleBadgeVariant } from './stories-list-client';
+import { ENGINES_WITH_EDITOR, lifecycleBadgeVariant } from './stories-list-client';
 import s from '../admin-styles.module.css';
 
 type FieldType =
@@ -532,9 +532,16 @@ export function StoryEditorClient({
   return (
     <div>
       <Box marginBottom="6">
-        <Link href="/admin/stories" className={s.mutedLink}>
-          ← {t('storiesAdmin.backToList')}
-        </Link>
+        <Inline gap="4" justify="space-between">
+          <Link href="/admin/stories" className={s.mutedLink}>
+            ← {t('storiesAdmin.backToList')}
+          </Link>
+          {ENGINES_WITH_EDITOR.has(story.engine) ? (
+            <Button asChild size="sm" variant="outline">
+              <Link href={`/admin/stories/${story.id}/engine`}>{t('storiesAdmin.editEngine')} →</Link>
+            </Button>
+          ) : null}
+        </Inline>
       </Box>
 
       <Inline gap="3">

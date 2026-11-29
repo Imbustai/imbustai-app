@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { fingerprint, handed, handsByCharacter, printJobs, storagePaths, type LetterRow } from '../prints';
+import { chosenHand, fingerprint, handed, handsByCharacter, printJobs, storagePaths, type LetterRow } from '../prints';
 
 const hands = {
-  voss: { characters: ['voss-roma-1987/voss'], writer: 'x4xl0', retakes: { mani: 6 } },
+  voss: { characters: ['voss-roma-1987/voss'], writer: 'x4xl0', style: { ink: '#1d2b5e', x_height: 2.5 }, retakes: { mani: 6 } },
   other: { writer: 'abc' },
 };
 
@@ -62,6 +62,28 @@ describe('printJobs', () => {
     expect(printJobs({ ...base, prints, renderer: ['new code'], letters: [letter(1)] })[0].upToDate).toBe(false);
     const retaken = { ...hands, voss: { ...hands.voss, retakes: { mani: 7 } } };
     expect(printJobs({ ...base, prints, hands: retaken, letters: [letter(1)] })[0].upToDate).toBe(false);
+  });
+});
+
+describe("a Story's choice of writer and ink", () => {
+  const base = { storySlug: 'voss-roma-1987', prints: [], hands, renderer: ['code'], letters: [letter(1)] };
+
+  it("prints with the Hand's own writer and ink when the Story chose nothing", () => {
+    const [job] = printJobs(base);
+    expect([job.writer, job.ink]).toEqual(['x4xl0', '#1d2b5e']);
+  });
+
+  it('prints with the chosen writer and ink, and reprints when they change', () => {
+    const before = printJobs(base)[0];
+    const [job] = printJobs({ ...base, chosen: [{ character_slug: 'voss', writer: 'rymy8', ink: '#26241f' }] });
+    expect([job.writer, job.ink]).toEqual(['rymy8', '#26241f']);
+    expect(job.fingerprint).not.toBe(before.fingerprint);
+  });
+
+  it('keeps the retakes picked by eye only for their own writer', () => {
+    expect(chosenHand(hands.voss, { writer: 'x4xl0', ink: '#000000' }).retakes).toEqual({ mani: 6 });
+    expect(chosenHand(hands.voss, { writer: 'rymy8', ink: '#000000' }).retakes).toEqual({});
+    expect(chosenHand(hands.voss, { writer: 'rymy8', ink: '#000000' }).style).toEqual({ ink: '#000000', x_height: 2.5 });
   });
 });
 
