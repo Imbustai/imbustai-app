@@ -1,27 +1,22 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from '@imbustai/i18n';
-import { Button, Typography } from '@imbustai/ds';
+import { Button } from '@imbustai/ds';
 import { christmasUrl, signupUrl } from '@/lib/site';
-import {
-  CatalogueArt,
-  EnvelopeArt,
-  FlatLayArt,
-  LetterArt,
-  PostboxArt,
-  ReplyArt,
-} from './postal-art';
+import { InkPostmark, PostageStamp } from './ink-stamps';
+import { EnvelopeIcon, LetterIcon, PostmarkIcon, StampFrameIcon } from './postal-icons';
 import { StoryEngine } from './story-engine';
 import { VISUAL_BRIEFS } from './visual-briefs';
 import styles from './home-landing.module.css';
 
-const STEP_ART = [
-  { art: <CatalogueArt />, brief: VISUAL_BRIEFS.stepChoose },
-  { art: <LetterArt />, brief: VISUAL_BRIEFS.stepReceive },
-  { art: <ReplyArt />, brief: VISUAL_BRIEFS.stepReply },
-  { art: <PostboxArt />, brief: VISUAL_BRIEFS.stepNext },
+const STEP_ICONS: ReactNode[] = [
+  <EnvelopeIcon key="choose" />,
+  <LetterIcon key="receive" />,
+  <StampFrameIcon key="reply" />,
+  <PostmarkIcon key="next" />,
 ];
 
 export function HomeLanding() {
@@ -57,12 +52,17 @@ export function HomeLanding() {
             </div>
           </div>
           <div className={styles.heroVisual}>
-            <VisualSlot brief={VISUAL_BRIEFS.hero}>
-              <EnvelopeArt
-                to={t('landing.hero.envelopeTo')}
-                from={t('landing.hero.envelopeFrom')}
-              />
-            </VisualSlot>
+            <Image
+              src="/landing/cassetta.webp"
+              alt=""
+              width={900}
+              height={1200}
+              priority
+              sizes="(min-width: 60rem) 34rem, 86vw"
+              className={styles.heroBox}
+            />
+            <PostageStamp className={styles.heroStamp} />
+            <InkPostmark className={styles.heroPostmark} seed={4} />
           </div>
         </div>
 
@@ -80,28 +80,20 @@ export function HomeLanding() {
 
       <div className={styles.airmail} aria-hidden />
 
-      <section
-        id="how-it-works"
-        className={styles.steps}
-        aria-labelledby="steps-title"
-      >
-        <div className={styles.wrap}>
+      <section id="how-it-works" className={styles.section} aria-labelledby="steps-title">
+        <div className={`${styles.wrap} ${styles.stamped}`}>
+          <InkPostmark tone="red" date="27 · 11 · 26" seed={9} className={styles.stepsPostmark} />
           <h2 id="steps-title" className={styles.sectionTitle}>
             {t('landing.steps.title')}
           </h2>
-          <ol className={styles.stepList} aria-label={t('landing.steps.navLabel')}>
+          <ol className={styles.steps} aria-label={t('landing.steps.navLabel')}>
             {stepTitles.map((title, index) => (
               <li key={index} className={styles.step}>
-                <span className={styles.stepNumber} aria-hidden>
-                  {index + 1}
-                </span>
-                <VisualSlot brief={STEP_ART[index]?.brief ?? ''} compact>
-                  {STEP_ART[index]?.art}
-                </VisualSlot>
-                <h3 className={styles.stepTitle}>{title}</h3>
-                <Typography variant="body" tone="muted">
-                  {stepBodies[index]}
-                </Typography>
+                <div className={styles.stepIcon}>{STEP_ICONS[index]}</div>
+                <h3 className={styles.stepTitle}>
+                  <span className={styles.stepNumber}>{index + 1}.</span> {title}
+                </h3>
+                <p className={styles.stepBody}>{stepBodies[index]}</p>
               </li>
             ))}
           </ol>
@@ -110,6 +102,7 @@ export function HomeLanding() {
 
       {/* 2 — What you receive */}
       <section className={styles.receive} aria-labelledby="receive-title">
+        <InkPostmark tone="paper" seed={21} className={styles.receivePostmark} />
         <div className={`${styles.wrap} ${styles.receiveGrid}`}>
           <div>
             <p className={styles.kickerOnField}>{t('landing.receive.kicker')}</p>
@@ -118,12 +111,14 @@ export function HomeLanding() {
             </h2>
             <p className={styles.receiveBody}>{t('landing.receive.body')}</p>
           </div>
-          <VisualSlot brief={VISUAL_BRIEFS.receive} onField>
-            <FlatLayArt />
-          </VisualSlot>
+          <div className={styles.receivePhoto}>
+            <PhotoSlot brief={VISUAL_BRIEFS.receive} />
+            <PostageStamp value="L. 1200" className={styles.receiveStamp} />
+            <InkPostmark waves={false} seed={13} className={styles.receivePhotoPostmark} />
+          </div>
         </div>
 
-        <div className={styles.wrap}>
+        <div className={`${styles.wrap} ${styles.stamped}`}>
           <ul className={styles.items}>
             {itemTitles.map((title, index) => (
               <li key={index} className={styles.item}>
@@ -141,6 +136,7 @@ export function HomeLanding() {
               <figcaption className={styles.postcardSource}>
                 {t('landing.receive.quoteSource')}
               </figcaption>
+              <InkPostmark waves={false} tone="red" seed={31} className={styles.postcardPostmark} />
             </figure>
             <div className={styles.receiveActions}>
               <div className={styles.actions}>
@@ -162,6 +158,7 @@ export function HomeLanding() {
 
       <div className={styles.airmail} aria-hidden />
       <footer className={styles.footer}>
+        <InkPostmark tone="paper" seed={41} className={styles.footerPostmark} />
         <p className={styles.footerName}>Imbustai</p>
         <p className={styles.footerTagline}>{t('landing.footer.tagline')}</p>
       </footer>
@@ -170,34 +167,18 @@ export function HomeLanding() {
 }
 
 /**
- * A slot for a visual that is still to be produced: the drawing mimics it and
- * the caption carries the brief. Swap the children for the real image or film
- * and drop the brief when it exists.
+ * Where a black-and-white photograph goes. Until it exists this is a declared
+ * placeholder: grey print with grain and the brief of the photo it waits for.
+ * When the photo arrives, render it inside `.photo`: the CSS turns it black and
+ * white and adds the same grain.
  */
-function VisualSlot({
-  brief,
-  children,
-  compact,
-  onField,
-}: {
-  brief: string;
-  children: ReactNode;
-  compact?: boolean;
-  onField?: boolean;
-}) {
+function PhotoSlot({ brief }: { brief: string }) {
   return (
-    <figure
-      className={styles.visual}
-      data-compact={compact || undefined}
-      data-on-field={onField || undefined}
-    >
-      <div className={styles.visualArt}>{children}</div>
-      <div className={styles.visualBrief}>
-        <details>
-          <summary className={styles.visualTag}>Visual da produrre</summary>
-          <p className={styles.visualText}>{brief}</p>
-        </details>
-      </div>
+    <figure className={`${styles.photo} ${styles.photoPlaceholder}`}>
+      <figcaption className={styles.photoCaption}>
+        <span className={styles.photoTag}>Foto da produrre</span>
+        <span>{brief}</span>
+      </figcaption>
     </figure>
   );
 }

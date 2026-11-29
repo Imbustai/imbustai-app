@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslation } from '@imbustai/i18n';
 import { Button, Typography } from '@imbustai/ds';
 import { signupUrl } from '@/lib/site';
+import { InkPostmark, PostageStamp } from './ink-stamps';
 import styles from './home-landing.module.css';
 
 /** One road per reply, from the first letter to the author's twist. */
@@ -46,6 +47,8 @@ export function StoryEngine() {
 
         <div className={styles.demo}>
           <span className={styles.demoTag}>{t('landing.engine.demoLabel')}</span>
+          <PostageStamp value="L. 900" className={styles.demoStamp} />
+          <InkPostmark waves={false} seed={27} className={styles.demoPostmark} />
 
           <div className={styles.demoLetters}>
             <article className={styles.sheet}>
